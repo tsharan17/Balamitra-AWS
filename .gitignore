@@ -1,0 +1,38 @@
+# Secrets & local config — never commit
+.env*
+!.env.example
+*.keystore
+*.jks
+local.properties
+samconfig.toml
+.aws/
+credentials*.txt
+
+# AWS SAM
+.aws-sam/
+
+# Node / web
+node_modules/
+dist/
+coverage/
+*.log
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Android / Gradle
+*.iml
+.gradle/
+.idea/
+.DS_Store
+build/
+.cxx/
+*.hprof
+captures/
+.externalNativeBuild/
+*.apk
+*.aab
