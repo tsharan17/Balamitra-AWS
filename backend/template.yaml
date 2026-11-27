@@ -1,0 +1,195 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  Balamitra backend - de-identified observation extraction and parent messages
+  via Amazon Bedrock. Serverless only. Deploy: scripts/deploy.sh
+
+Parameters:
+  BedrockModelId:
+    Type: String
+    Default: google.gemma-3-27b-it
+    Description: Bedrock model or inference-profile ID used through the Converse API.
+  AllowedOrigin:
+    Type: String
+    Default: "*"
+    Description: CORS origin for the web app (set to the Amplify URL after first deploy).
+  LlmReservedConcurrency:
+    Type: Number
+    Default: 3
+    MinValue: 1
+    Description: Hard cap on parallel executions per LLM function (cost guardrail).
+  AlarmEmail:
+    Type: String
+    Default: ""
+    Description: Optional e-mail for error alarms (needs confirming from the inbox).
+
+Conditions:
+  HasAlarmEmail: !Not [!Equals [!Ref AlarmEmail, ""]]
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Architectures: [arm64]
+    MemorySize: 256
+    Timeout: 25
+    CodeUri: src/
+    Environment:
+      Variables:
+        BEDROCK_MODEL_ID: !Ref BedrockModelId
+    Tags:
+      project: balamitra
+
+Resources:
+  # ---------- API ----------
+  HttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      StageName: $default
+      CorsConfiguration:
+        AllowOrigins: [!Ref AllowedOrigin]
+        AllowMethods: [GET, POST, OPTIONS]
+        AllowHeaders: [content-type, authorization]
+        MaxAge: 600
+      DefaultRouteSettings:
+        ThrottlingRateLimit: 5     # requests/second across the API
+        ThrottlingBurstLimit: 10
+      AccessLogSettings:
+        DestinationArn: !GetAtt ApiAccessLogs.Arn
+        # No source IP, no user agent, no body: request id, route, status, latency only.
+        Format: '{"requestId":"$context.requestId","route":"$context.routeKey","status":"$context.status","latencyMs":"$context.responseLatency","integrationLatencyMs":"$context.integrationLatency"}'
+      Tags:
+        project: balamitra
+
+  ApiAccessLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      RetentionInDays: 14
+
+  # ---------- Functions ----------
+  ExtractFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Description: POST /v1/observations/extract - transcript -> structured record (Bedrock)
+      Handler: handlers.extract.handler
+      ReservedConcurrentExecutions: !Ref LlmReservedConcurrency
+      LoggingConfig:
+        LogGroup: !Ref ExtractLogs
+      Policies:
+        - Statement:
+            - Sid: BedrockConverse
+              Effect: Allow
+              Action: [bedrock:InvokeModel]
+              Resource:
+                - !Sub arn:aws:bedrock:*::foundation-model/*
+                - !Sub arn:aws:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/*
+      Events:
+        Api:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Method: POST
+            Path: /v1/observations/extract
+
+  ParentFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Description: POST /v1/explanations/parent - record -> parent message + home tip (Bedrock)
+      Handler: handlers.parent.handler
+      ReservedConcurrentExecutions: !Ref LlmReservedConcurrency
+      LoggingConfig:
+        LogGroup: !Ref ParentLogs
+      Policies:
+        - Statement:
+            - Sid: BedrockConverse
+              Effect: Allow
+              Action: [bedrock:InvokeModel]
+              Resource:
+                - !Sub arn:aws:bedrock:*::foundation-model/*
+                - !Sub arn:aws:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/*
+      Events:
+        Api:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Method: POST
+            Path: /v1/explanations/parent
+
+  ExtractLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      RetentionInDays: 14
+  ParentLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      RetentionInDays: 14
+
+  # ---------- Alarms ----------
+  AlarmTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      KmsMasterKeyId: alias/aws/sns
+  AlarmEmailSubscription:
+    Type: AWS::SNS::Subscription
+    Condition: HasAlarmEmail
+    Properties:
+      TopicArn: !Ref AlarmTopic
+      Protocol: email
+      Endpoint: !Ref AlarmEmail
+
+  LambdaErrorsAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: Balamitra Lambda errors (any function) in the last 5 minutes
+      Namespace: AWS/Lambda
+      MetricName: Errors
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 3
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      Dimensions:
+        - Name: FunctionName
+          Value: !Ref ExtractFunction
+      AlarmActions: [!Ref AlarmTopic]
+  ParentErrorsAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: Balamitra parent-message Lambda errors in the last 5 minutes
+      Namespace: AWS/Lambda
+      MetricName: Errors
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 3
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      Dimensions:
+        - Name: FunctionName
+          Value: !Ref ParentFunction
+      AlarmActions: [!Ref AlarmTopic]
+  Api5xxAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: Balamitra API 5xx responses (includes Bedrock 503 fallbacks)
+      Namespace: AWS/ApiGateway
+      MetricName: 5xx
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 10
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      Dimensions:
+        - Name: ApiId
+          Value: !Ref HttpApi
+        - Name: Stage
+          Value: $default
+      AlarmActions: [!Ref AlarmTopic]
+
+Outputs:
+  ApiUrl:
+    Description: Base URL of the Balamitra API
+    Value: !Sub https://${HttpApi}.execute-api.${AWS::Region}.amazonaws.com
+  ModelId:
+    Value: !Ref BedrockModelId
