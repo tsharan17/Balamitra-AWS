@@ -45,6 +45,10 @@ bash scripts/deploy-web.sh             # web app to Amplify Hosting
 
 The region defaults to `ap-southeast-2` (Sydney), because the AWS Free plan places India-based accounts there. Set `REGION=ap-south-1` to deploy to Mumbai on an account that allows it.
 
+## License
+
+MIT, see [LICENSE](LICENSE).
+
 ## Credits
 
 This project builds on the original **Balamitra** Android app by Alle Nithya Hasini and team: https://github.com/nithyahasinialle-rgb/Balamitra. The Android code in `android/` was imported from that repository and is being corrected and extended here.
