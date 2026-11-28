@@ -1,15 +1,22 @@
 import { useEffect, useState } from "react";
 import WorkerFlow from "./pages/WorkerFlow";
 import Privacy from "./pages/Privacy";
+import Dashboard from "./pages/Dashboard";
+import GetApp from "./pages/GetApp";
 import type { Lang } from "./lib/api";
 
-type Page = "worker" | "privacy";
+type Page = "worker" | "dashboard" | "app" | "privacy";
 const PAGES: { id: Page; label: string }[] = [
   { id: "worker", label: "Try the worker flow" },
-  { id: "privacy", label: "How we protect data" },
+  { id: "dashboard", label: "Supervisor dashboard" },
+  { id: "app", label: "Get the app" },
+  { id: "privacy", label: "Privacy" },
 ];
 
-const fromHash = (): Page => (location.hash.replace("#/", "") as Page) || "worker";
+const fromHash = (): Page => {
+  const h = location.hash.replace("#/", "") as Page;
+  return PAGES.some((p) => p.id === h) ? h : "worker";
+};
 
 function loadLang(): Lang {
   try { const v = localStorage.getItem("lang"); if (v === "en" || v === "te" || v === "hi") return v; } catch { /* ignore */ }
@@ -44,10 +51,12 @@ export default function App() {
             <WorkerFlow lang={lang} setLang={setLang} />
           </>
         )}
+        {page === "dashboard" && <Dashboard />}
+        {page === "app" && <GetApp />}
         {page === "privacy" && <Privacy />}
       </main>
       <footer className="foot">
-        Built on AWS (API Gateway, Lambda, Amazon Bedrock) by Sharan Tangalapally &amp; Alle Nithya Hasini, VNR VJIET ·{" "}
+        Built on AWS (Amplify, API Gateway, Lambda, Amazon Bedrock, DynamoDB, Cognito) by Sharan Tangalapally &amp; Alle Nithya Hasini, VNR VJIET ·{" "}
         <a href="https://github.com/tsharan17/Balamitra-AWS">Source code</a>
       </footer>
     </>

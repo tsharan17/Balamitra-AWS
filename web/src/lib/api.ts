@@ -1,3 +1,4 @@
+import type { Growth, HistoryEntry } from "../data/children";
 // Calls to the Balamitra API (API Gateway + Lambda + Amazon Bedrock).
 // Only de-identified payloads are ever sent.
 
@@ -28,15 +29,18 @@ export class ApiError extends Error {
   constructor(public status: number, message: string) { super(message); }
 }
 
-async function post<T>(path: string, body: unknown, timeoutMs = 25000): Promise<{ data: T; ms: number }> {
+async function request<T>(method: "GET" | "POST", path: string, body?: unknown, token?: string, timeoutMs = 25000): Promise<{ data: T; ms: number }> {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
   const t0 = performance.now();
+  const headers: Record<string, string> = {};
+  if (body !== undefined) headers["content-type"] = "application/json";
+  if (token) headers.authorization = `Bearer ${token}`;
   try {
     const res = await fetch(API_BASE + path, {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify(body),
+      method,
+      headers,
+      body: body === undefined ? undefined : JSON.stringify(body),
       signal: ctrl.signal,
     });
     const data = await res.json().catch(() => ({}));
@@ -50,8 +54,11 @@ async function post<T>(path: string, body: unknown, timeoutMs = 25000): Promise<
   }
 }
 
+const post = <T,>(path: string, body: unknown) => request<T>("POST", path, body);
+
 export interface ExtractResponse {
   record: ObservationRecord;
+  growth: Growth | null;
   engine: { model_id: string; model_latency_ms: number; label: string };
   guardrail: { rewrites: number };
 }
@@ -73,4 +80,44 @@ export function parentMessage(language: Lang, record: {
   growth_status: "normal" | "needs_review" | "unknown"; activity?: string;
 }) {
   return post<ParentResponse>("/v1/explanations/parent", { language, record });
+}
+
+export interface ConnectDotsResponse {
+  patterns: { summary: string; evidence: number[] }[];
+  suggestion: { activity: string; why: string; domain: Domain | null };
+  alternatives: string[];
+  safety_notice: string;
+  engine: { model_id: string; model_latency_ms: number };
+  guardrail: { rewrites: number };
+}
+
+export function connectDots(language: Lang, child: { age_months: number; sex: "M" | "F" },
+  history: HistoryEntry[], growth?: { waz: number | null; haz: number | null; whz: number | null }) {
+  return post<ConnectDotsResponse>("/v1/insights/connect-dots", { language, child, history, growth });
+}
+
+// ---- Supervisor dashboard (Cognito-protected) ----
+export type Cell = number | "<5";
+export interface Counts {
+  children: Cell;
+  observations: Cell;
+  waz: Record<string, Cell>;
+  haz: Record<string, Cell>;
+  whz: Record<string, Cell>;
+  observations_by_domain: Record<string, Cell>;
+}
+export interface DashboardResponse {
+  role: "supervisor" | "worker";
+  period: string | null;
+  periods: string[];
+  synthetic_demo_data: boolean;
+  centres: { centre_id: string; mandal: string; period: string; counts: Counts }[];
+  mandals: { mandal: string; centres: number; counts: Counts }[];
+  total: Counts | null;
+  suppression: { threshold: number; rule: string };
+}
+
+export function dashboard(token: string, period?: string) {
+  const q = period ? `?period=${encodeURIComponent(period)}` : "";
+  return request<DashboardResponse>("GET", `/v1/dashboard/aggregates${q}`, undefined, token);
 }

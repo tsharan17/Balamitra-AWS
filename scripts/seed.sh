@@ -7,7 +7,7 @@ set -euo pipefail
 REGION="${REGION:-ap-southeast-2}"
 STACK="${STACK:-balamitra-backend}"
 AWS="${AWS:-aws}"; command -v "$AWS" >/dev/null || AWS="/c/Program Files/Amazon/AWSCLIV2/aws.exe"
-PY="${PY:-python3}"; command -v "$PY" >/dev/null || PY=python
+PY="${PY:-python3}"; "$PY" -c "" >/dev/null 2>&1 || PY=python   # python3 may be a Windows Store stub
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 
 eval "$("$AWS" configure export-credentials --format env | tr -d '\r')"

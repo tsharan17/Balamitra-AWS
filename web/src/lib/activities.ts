@@ -6,6 +6,18 @@ import type { Domain, Lang } from "./api";
 export interface Activity { id: string; domain: Domain; minMonths: number; text: Record<Lang, string> }
 
 export const ACTIVITIES: Activity[] = [
+  { id: "i1", domain: "SOCIO_EMOTIONAL", minMonths: 6, text: {
+    en: "Peek-a-boo with a cloth: hide your face, then show it and smile; let the child pull the cloth.",
+    te: "గుడ్డతో దాగుడుమూతలు: ముఖం దాచి, తర్వాత చూపించి నవ్వండి; గుడ్డను పిల్లలే లాగనివ్వండి.",
+    hi: "कपड़े से छुपन-छुपाई: चेहरा छिपाएँ, फिर दिखाकर मुस्कुराएँ; बच्चे को कपड़ा खींचने दें." } },
+  { id: "i2", domain: "LANGUAGE_COGNITIVE", minMonths: 6, text: {
+    en: "Hold up a cup, a spoon and a ball one by one; say each name slowly and let the child touch it.",
+    te: "గ్లాసు, చెంచా, బంతిని ఒక్కొక్కటిగా చూపించి, పేరు నెమ్మదిగా చెప్పి, పిల్లలను తాకనివ్వండి.",
+    hi: "कप, चम्मच और गेंद एक-एक करके दिखाएँ; हर नाम धीरे बोलें और बच्चे को छूने दें." } },
+  { id: "i3", domain: "MOTOR", minMonths: 9, text: {
+    en: "Roll a ball slowly to the child and encourage them to push it back.",
+    te: "బంతిని నెమ్మదిగా పిల్లల వైపు దొర్లించి, తిరిగి తోయమని ప్రోత్సహించండి.",
+    hi: "गेंद धीरे से बच्चे की ओर लुढ़काएँ और उसे वापस धकेलने के लिए उत्साहित करें." } },
   { id: "m1", domain: "MOTOR", minMonths: 24, text: {
     en: "Stack 5–6 empty matchboxes or steel tumblers into a tower, then knock it down and rebuild.",
     te: "5–6 ఖాళీ అగ్గిపెట్టెలు లేదా స్టీల్ గ్లాసులతో గోపురం కట్టి, పడగొట్టి మళ్లీ కట్టించండి.",

@@ -8,8 +8,7 @@ APP_NAME="${APP_NAME:-balamitra}"
 BRANCH="${BRANCH:-main}"
 AWS="${AWS:-aws}"
 command -v "$AWS" >/dev/null || AWS="/c/Program Files/Amazon/AWSCLIV2/aws.exe"
-PY="${PY:-python3}"
-command -v "$PY" >/dev/null || PY=python
+PY="${PY:-python3}"; "$PY" -c "" >/dev/null 2>&1 || PY=python   # python3 may be a Windows Store stub
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT/web"
