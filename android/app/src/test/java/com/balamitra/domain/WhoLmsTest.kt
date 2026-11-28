@@ -82,4 +82,12 @@ class WhoLmsTest {
     fun rejectsUnknownSex() { WhoLms.wfa(10.0, 100, "X") }
 
     @Test fun outOfRangeAgeIsNull() { assertNull(WhoLms.wfa(10.0, 5000, "M")) }
+
+    @Test fun assessAcceptsLegacySexSpellingsAndNeverThrows() {
+        val m = WhoLms.assess(24.0, "M", 11.0, 85.0)
+        val male = WhoLms.assess(24.0, "Male", 11.0, 85.0)
+        assertEquals(m.waz!!, male.waz!!, 1e-9)
+        val unknown = WhoLms.assess(24.0, "X", 11.0, 85.0)
+        assertNull(unknown.waz); assertNull(unknown.haz); assertNull(unknown.whz)
+    }
 }

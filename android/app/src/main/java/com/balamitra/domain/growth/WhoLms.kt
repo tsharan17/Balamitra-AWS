@@ -66,7 +66,8 @@ object WhoLms {
         else -> throw IllegalArgumentException("sex must be 'M' or 'F'")
     }
 
-    fun monthsToDays(ageMonths: Double): Int = (ageMonths * DAYS_PER_MONTH).roundToInt()
+    // Half-to-even, same as Python round(), so both sides pick the same WHO row (24 m = 730.5 d -> 730).
+    fun monthsToDays(ageMonths: Double): Int = Math.rint(ageMonths * DAYS_PER_MONTH).toInt()
 
     internal fun zRaw(y: Double, p: Lms): Double =
         if (abs(p.l) < 1e-9) ln(y / p.m) / p.s else ((y / p.m).pow(p.l) - 1.0) / (p.l * p.s)
