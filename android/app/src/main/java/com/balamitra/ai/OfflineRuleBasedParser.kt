@@ -5,12 +5,14 @@ import com.balamitra.core.model.DevelopmentDomain
 import com.balamitra.core.model.StructuredObservationDraft
 import com.balamitra.data.local.ChildEntity
 import com.balamitra.domain.safety.SafetyGuardrail
-import kotlinx.serialization.json.Json
 import kotlin.system.measureTimeMillis
 
-class OnDeviceIndicNluEngine : LLMEngine {
-
-    private val jsonParser = Json { ignoreUnknownKeys = true }
+/**
+ * OFFLINE RULE-BASED FALLBACK. Keyword and regex matching, no machine learning.
+ * Used only when the phone is offline or the cloud model is unavailable; every result it
+ * produces is labelled as such in the UI. The child is always the one the worker selected.
+ */
+class OfflineRuleBasedParser : LLMEngine {
 
     override suspend fun extractStructuredObservation(
         rawUtterance: String,
@@ -24,29 +26,14 @@ class OnDeviceIndicNluEngine : LLMEngine {
         targetLanguageCode: String,
         contextChild: ChildEntity? = null
     ): Pair<StructuredObservationDraft, BenchmarkMetrics> {
-        val runtime = Runtime.getRuntime()
-        val memBefore = (runtime.totalMemory() - runtime.freeMemory()) / (1024.0 * 1024.0)
-
         var draft: StructuredObservationDraft
         val latency = measureTimeMillis {
             draft = parseMultilingualUtterance(rawUtterance, targetLanguageCode, contextChild)
         }
-
-        val memAfter = (runtime.totalMemory() - runtime.freeMemory()) / (1024.0 * 1024.0)
-        val memDelta = Math.max(0.1, memAfter - memBefore)
-
-        val metrics = BenchmarkMetrics(
-            sttLatencyMs = 380,
-            nluLatencyMs = latency,
-            structuredJsonValid = true,
-            memoryUsageMb = String.format("%.2f", memDelta).toDoubleOrNull() ?: 1.2,
-            isOfflineEngine = true
-        )
-
-        return Pair(draft, metrics)
+        return Pair(draft, BenchmarkMetrics(engineLatencyMs = latency, isOfflineEngine = true))
     }
 
-    override fun getModelName(): String = "On-Device Indic NLU (Modular Gemma / IndicBERTEmbedded)"
+    override fun getModelName(): String = ENGINE_LABEL
 
     override fun isLocalInference(): Boolean = true
 
@@ -57,21 +44,7 @@ class OnDeviceIndicNluEngine : LLMEngine {
     ): StructuredObservationDraft {
         val lower = text.lowercase()
 
-        // 1. Detect child name and ID
-        val (detectedName, detectedId) = when {
-            lower.contains("ravi") || text.contains("రవి") || text.contains("रवि") ->
-                Pair("Ravi", "child_ravi")
-            lower.contains("ananya") || text.contains("అనన్య") || text.contains("अनन्या") ->
-                Pair("Ananya", "child_ananya")
-            lower.contains("meena") || text.contains("మీనా") || text.contains("मीना") ->
-                Pair("Meena", "child_meena")
-            lower.contains("aarav") || text.contains("ఆరవ్") || text.contains("आरव") ->
-                Pair("Aarav", "child_aarav")
-            else ->
-                Pair(contextChild?.name ?: "Child", contextChild?.id ?: "child_ravi")
-        }
-
-        // 2. Extract weight if mentioned (NEVER force default 12.8)
+        // 1. Weight, only if actually spoken
         val weightRegex = Regex(
             """(?:(?:weight|బరువు|వజన్|वजन)\s*(?:is|ఉంది|है|:|గా)?\s*(\d+(?:\.\d+)?))|(?:(\d+(?:\.\d+)?)\s*(?:kilos?|kg|kgs|kilo|కిలోలు|కిలో|కేజీ|కేజి|किलो|किलोग्राम))""",
             RegexOption.IGNORE_CASE
@@ -84,21 +57,12 @@ class OnDeviceIndicNluEngine : LLMEngine {
         } else {
             null
         }
-
-        // 3. Extract age if mentioned
-        val ageRegex = Regex(
-            """(\d+(?:\.\d+)?)\s*(?:years?|year|y/o|yr|साल|సంవత్సరాల|సంవత్సరాలు|సం|ఏళ్లు)""",
+        // 2. Height, only if actually spoken with a unit (never invented)
+        val heightRegex = Regex(
+            """(\d+(?:\.\d+)?)\s*(?:cm|centimet(?:er|re)s?|సెం\.?మీ|సెంటీమీటర్లు|सेमी|सेंटीमीटर)""",
             RegexOption.IGNORE_CASE
         )
-        val ageMatch = ageRegex.find(text)
-        val ageYears = ageMatch?.groupValues?.get(1)?.toIntOrNull()
-            ?: when {
-                text.contains("నాలుగు") || text.contains("चार") -> 4
-                text.contains("మూడు") || text.contains("तीन") -> 3
-                text.contains("రెండు") || text.contains("दो") -> 2
-                text.contains("ఐదు") || text.contains("पांच") -> 5
-                else -> contextChild?.ageYears ?: 4
-            }
+        val heightCm: Double? = heightRegex.find(text)?.groupValues?.get(1)?.toDoubleOrNull()?.takeIf { it in 40.0..130.0 }
 
         // 4. Extract nutrition items (empty if none mentioned, NEVER force canned items)
         val foods = mutableListOf<String>()
@@ -161,19 +125,27 @@ class OnDeviceIndicNluEngine : LLMEngine {
         val dateFmt = java.text.SimpleDateFormat("dd MMM yyyy", java.util.Locale.getDefault())
 
         return StructuredObservationDraft(
-            childId = detectedId,
-            childName = detectedName,
-            ageYears = ageYears,
-            weightKg = weightKg,
-            heightCm = if (weightKg != null) 94.0 else null,
+            childId = contextChild?.id,
+            childName = contextChild?.name ?: "",
+            ageYears = contextChild?.ageYears ?: 0,
+            ageMonths = contextChild?.ageMonths ?: 0,
+            sex = contextChild?.gender ?: "",
+            weightKg = weightKg?.takeIf { it in 1.5..40.0 },
+            heightCm = heightCm,
             foodsObserved = foods,
             developmentObservations = sanitizedObservations,
             targetDomain = targetDomain.name,
             rawUtterance = text,
             detectedLanguage = languageCode,
-            confidence = 0.95,
+            confidence = 0.0, // rule-based: no confidence score
+            engineKind = "offline",
+            engineLabel = ENGINE_LABEL,
             observationDateMillis = now,
             observationDateFormatted = dateFmt.format(java.util.Date(now))
         )
+    }
+
+    companion object {
+        const val ENGINE_LABEL = "Offline rule-based fallback (keyword matching, no AI)"
     }
 }

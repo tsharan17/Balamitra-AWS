@@ -2,7 +2,9 @@ package com.balamitra.app
 
 import android.app.Application
 import com.balamitra.ai.LocalIndicSTTEngine
-import com.balamitra.ai.OnDeviceIndicNluEngine
+import com.balamitra.ai.OfflineRuleBasedParser
+import com.balamitra.cloud.CloudApi
+import com.balamitra.cloud.CognitoAuth
 import com.balamitra.data.local.BalamitraDatabase
 import com.balamitra.data.repository.ChildRepository
 
@@ -13,14 +15,14 @@ class BalamitraApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        val database = BalamitraDatabase.getInstance(this)
-        val sttEngine = LocalIndicSTTEngine(this)
-        val llmEngine = OnDeviceIndicNluEngine()
-
         repository = ChildRepository(
-            database = database,
-            sttEngine = sttEngine,
-            llmEngine = llmEngine
+            appContext = this,
+            database = BalamitraDatabase.getInstance(this),
+            sttEngine = LocalIndicSTTEngine(this),
+            llmEngine = OfflineRuleBasedParser(),
+            cloud = CloudApi(this),
+            auth = CognitoAuth(this)
         )
+        // Periodic sync is scheduled after a worker signs in (see BalamitraViewModel).
     }
 }
