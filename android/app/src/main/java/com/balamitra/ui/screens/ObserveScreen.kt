@@ -725,8 +725,7 @@ fun ObserveScreen(
 
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "Made by: ${draft.engineLabel}" + (state.benchmarkMetrics?.let { " · ${it.engineLatencyMs} ms" } ?: "") + "
-Check every field before saving. Nothing is saved until you tap Save.",
+                        text = "Made by: ${draft.engineLabel}" + (state.benchmarkMetrics?.let { " · ${it.engineLatencyMs} ms" } ?: "") + ". Check every field before saving; nothing is saved until you tap Save.",
                         fontSize = 11.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = if (draft.engineKind == "cloud") Color(0xFF1F618D) else Color(0xFF7E5109)

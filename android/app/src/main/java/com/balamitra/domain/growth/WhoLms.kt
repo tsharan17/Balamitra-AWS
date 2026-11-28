@@ -16,7 +16,7 @@ import kotlin.math.roundToInt
  *   Weight-for-age and weight-for-length/height use the WHO "restricted" adjustment beyond +-3 SD.
  *   Age in days = round(months * 30.4375). Length table below 731 days, height table from 731 days.
  *
- * LMS parameters: resources/who/*.txt, copied from the WHO `anthro` package (see data/who/README.md).
+ * LMS parameters: the .txt files in resources/who, copied from the WHO `anthro` package (see data/who/README.md).
  * Runs fully offline on the phone.
  */
 object WhoLms {
@@ -138,8 +138,17 @@ object WhoLms {
         null -> "Not measured"
     }
 
-    fun assess(ageMonths: Double, sex: String, weightKg: Double?, heightCm: Double?): Assessment {
+    /** Normalises "M"/"F" and older spellings ("Male", "Female", "boy", "girl"); null if unknown. */
+    fun normaliseSex(sex: String): String? = when (sex.trim().uppercase()) {
+        "M", "MALE", "BOY" -> "M"
+        "F", "FEMALE", "GIRL" -> "F"
+        else -> null
+    }
+
+    /** Never throws for unknown sex or out-of-range values: those indicators are just null. */
+    fun assess(ageMonths: Double, sexIn: String, weightKg: Double?, heightCm: Double?): Assessment {
         val days = monthsToDays(ageMonths)
+        val sex = normaliseSex(sexIn) ?: return Assessment(days, null, null, null)
         val waz = weightKg?.takeIf { it > 0 }?.let { wfa(it, days, sex) }
         val haz = heightCm?.takeIf { it > 0 }?.let { hfa(it, days, sex) }
         val whz = if (weightKg != null && heightCm != null && weightKg > 0 && heightCm > 0) wfh(weightKg, heightCm, days, sex) else null
