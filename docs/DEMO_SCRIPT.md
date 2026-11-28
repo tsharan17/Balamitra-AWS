@@ -1,4 +1,4 @@
-# Demo video script (2:45)
+# Demo video script (2:50, limit 3:00)
 
 Record the screen at 1080p. Use the live web app for most of it (it works on any laptop) and a phone screen recording for the Android parts. Speak slowly; captions help.
 
@@ -12,7 +12,9 @@ Record the screen at 1080p. Use the live web app for most of it (it works on any
 | 1:55-2:10 | Parent message in Telugu, then the read-aloud button on Android. | "For parents: a short, warm message in their language with one home tip. A guardrail blocks diagnostic or alarming words." |
 | 2:10-2:30 | Android: toggle "forced offline", make a record again; show the "Offline rule-based fallback" label. | "No network? The app keeps working with an offline rule-based fallback, and it says so. Records stay in an encrypted database on the phone." |
 | 2:30-2:40 | Dashboard tab, signed in as the demo supervisor. Hover a "<5" cell. | "Supervisors see only centre and mandal counts by WHO band. Any count under five is hidden, so no child can be singled out." |
-| 2:40-2:45 | Architecture diagram from ARCHITECTURE.md, AWS logos. | "Bedrock, Lambda, API Gateway, DynamoDB, Cognito and Amplify. Serverless, private by design. Thank you." |
+| 2:40-2:50 | Architecture diagram from ARCHITECTURE.md, AWS logos. | "Almost every Indian family passes through an Anganwadi. Built on Bedrock, Lambda, API Gateway, DynamoDB, Cognito and Amplify: serverless, and private by design. Thank you." |
+
+The guidelines ask the video to cover: the problem, who it helps, how it works, the impact, and why most people should care. The rows above cover each in that order; keep the final cut under 3:00 (aim for 2:50).
 
 ## Before recording
 

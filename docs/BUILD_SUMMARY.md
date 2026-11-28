@@ -52,9 +52,21 @@ The original Balamitra Android app (https://github.com/nithyahasinialle-rgb/Bala
 
 The Android build and tests run in GitHub Actions on every push; a `v*` tag publishes `balamitra-debug.apk` to Releases.
 
-## AWS services used
+## AWS services used, and why
 
-Amazon Bedrock, AWS Lambda, Amazon API Gateway (HTTP API), Amazon DynamoDB, Amazon Cognito, AWS Amplify Hosting, Amazon CloudWatch (logs and alarms), Amazon SNS, AWS CloudFormation / SAM. Region ap-southeast-2.
+Region ap-southeast-2 (Sydney): our Free plan account only allows this region; see PRIVACY.md for why that is acceptable here.
+
+| Service | What it does here | Why this service |
+|---|---|---|
+| **Amazon Bedrock** (Gemma 3 27B, Converse API) | Turns masked notes into records, finds patterns across observations, writes parent messages | A capable multilingual model (Telugu, Hindi, English) with no GPUs to run; pay per token; prompts are not stored or used for training |
+| **AWS Lambda** (Python 3.12, arm64) | Five small functions: extract, parent, connect-dots, sync, dashboard | Costs nothing when idle; arm64 is cheaper; reserved concurrency caps spend |
+| **Amazon API Gateway** (HTTP API) | One HTTPS API with throttling, CORS locked to our site, and JWT checks | Cheaper and simpler than REST APIs; a built-in Cognito JWT authorizer means no auth code in Lambda |
+| **Amazon DynamoDB** (on-demand) | Stores monthly centre counts only | Serverless, pay per request, encrypted at rest by default; our data is a simple key-value shape (centre, month) |
+| **Amazon Cognito** | Worker and supervisor accounts, groups, centre attribute in the token | Managed sign-in with groups, so the server takes the centre from the token instead of trusting the request |
+| **AWS Amplify Hosting** | Serves the React web app over HTTPS | One command deploys a static site with a CDN and HTTPS |
+| **Amazon CloudWatch** | Access logs (request id, route, status, latency only) and error alarms | Lets us run the system without ever logging children's data |
+| **Amazon SNS** | Sends alarm notifications | Standard alarm target, encrypted with KMS |
+| **AWS CloudFormation / SAM** | Everything above is defined in one template | Repeatable deploy and one-command teardown |
 
 ## Known limits
 

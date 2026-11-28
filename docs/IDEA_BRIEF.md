@@ -27,6 +27,25 @@ Sources: NFHS-5 India and Telangana fact sheets, Ministry of Health and Family W
 5. **Talk to the parent.** A short, warm, non-diagnostic message in the parent's language, with one home tip. A guardrail blocks diagnostic or alarming words.
 6. **Supervisor view.** A dashboard shows centre and mandal level counts by WHO band. Any count under 5 is shown as "<5" so no child can be singled out.
 
+## Who it is for
+
+- **Anganwadi workers** (nearly 14 lakh centres across India, per the Ministry of Women and Child Development), who record growth, meals and activities for 0 to 6 year olds, often on a basic Android phone with patchy internet, in Telugu, Hindi or English.
+- **Parents**, who get a short message in their own language with one thing to try at home.
+- **Supervisors**, who need to see which centres have more children below the WHO lines, without seeing any child's identity.
+
+## Impact
+
+What changes for each person, and how we would measure it in a pilot. These are targets, not results: the prototype has not been used by real workers yet.
+
+| For | Today | With Balamitra | How we would measure it |
+|---|---|---|---|
+| Worker | Types or writes each record; growth checks need a chart | One spoken sentence becomes a checked record; WHO z-scores are calculated instantly | Time per record (stopwatch, before vs after); share of children with a measurement each month |
+| Child | Slow faltering can go unnoticed between visits | Children below -2 SD, and children not observed recently, come to the top of the worker's list | Days from a measurement below -2 SD to a supervisor review |
+| Parent | Little feedback beyond the register | A message in their language with one home activity | Parent recall survey; worker-reported follow-up |
+| Supervisor | Paper summaries, late | Centre and mandal counts by WHO band, with small counts hidden | How often centres are reviewed; time to spot a high-risk centre |
+
+**Why most people should care:** every Indian family with a young child, or that has had one, goes through an Anganwadi. Better records there mean problems are caught while they can still be fixed, and the same privacy pattern (identity stays on the phone, only counts reach the cloud) can be reused for any public service that handles children's data.
+
 ## Privacy is the design, not an add-on
 
 - The child's name never leaves the phone. Names of the child, other children and parents are replaced with `<CHILD>` / `<PERSON>` on the device, and phone and ID numbers are removed, before anything is sent.
