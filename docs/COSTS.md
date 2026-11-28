@@ -4,7 +4,7 @@ Everything is serverless and pay-per-use, so the system costs close to nothing w
 
 ## Per observation
 
-One extract call sends about 600 input tokens (prompt plus a short note) and gets back about 250 output tokens. Connect-the-dots and parent messages are similar or a little larger.
+A measured extract call on the live API (28 Nov 2026, one-sentence note) used 377 input and 79 output tokens. To stay on the safe side we budget 600 input and 250 output tokens per call below; connect-the-dots and parent messages are similar or a little larger.
 
 Gemma 3 27B on Amazon Bedrock is listed at **$0.23 per million input tokens and $0.38 per million output tokens** (on-demand, US East list price on https://aws.amazon.com/bedrock/pricing/; the Sydney price may differ slightly, check the page).
 
