@@ -1,0 +1,50 @@
+name: Android
+
+on:
+  push:
+    branches: [main]
+    paths: ["android/**", ".github/workflows/android.yml"]
+    tags: ["v*"]
+  pull_request:
+    paths: ["android/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write   # only used to attach the APK to a release on v* tags
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.10.2"
+      - name: JVM unit tests (WHO z-scores, de-identification, aggregates, demo seed, engines)
+        run: gradle -p android testDebugUnitTest --stacktrace
+      - name: Build debug APK
+        run: gradle -p android assembleDebug --stacktrace
+      - name: Collect APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk balamitra-debug.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: balamitra-debug-apk
+          path: balamitra-debug.apk
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-reports
+          path: android/app/build/reports/tests/
+      - name: Publish release (tags only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: balamitra-debug.apk
+          body: |
+            Debug build of the Balamitra Android prototype. Synthetic data only.
+            Install: allow "install unknown apps" for your browser, open the APK, then choose "Demo mode" on the login screen.
