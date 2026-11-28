@@ -53,6 +53,13 @@ Resources:
       DefaultRouteSettings:
         ThrottlingRateLimit: 5     # requests/second across the API
         ThrottlingBurstLimit: 10
+      Auth:
+        Authorizers:
+          CognitoJwt:
+            IdentitySource: $request.header.Authorization
+            JwtConfiguration:
+              issuer: !Sub https://cognito-idp.${AWS::Region}.amazonaws.com/${UserPool}
+              audience: [!Ref WebClient]
       AccessLogSettings:
         DestinationArn: !GetAtt ApiAccessLogs.Arn
         # No source IP, no user agent, no body: request id, route, status, latency only.
@@ -114,6 +121,154 @@ Resources:
             Method: POST
             Path: /v1/explanations/parent
 
+  ConnectDotsFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Description: POST /v1/insights/connect-dots - de-identified history -> evidence-linked patterns + suggestion
+      Handler: handlers.connect_dots.handler
+      ReservedConcurrentExecutions: !Ref LlmReservedConcurrency
+      LoggingConfig:
+        LogGroup: !Ref ConnectDotsLogs
+      Policies:
+        - Statement:
+            - Sid: BedrockConverse
+              Effect: Allow
+              Action: [bedrock:InvokeModel]
+              Resource:
+                - !Sub arn:aws:bedrock:*::foundation-model/*
+                - !Sub arn:aws:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/*
+      Events:
+        Api:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Method: POST
+            Path: /v1/insights/connect-dots
+
+  SyncAggregatesFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Description: POST /v1/sync/aggregates - worker stores own centre's monthly counts
+      Handler: handlers.aggregates.sync_handler
+      Timeout: 10
+      ReservedConcurrentExecutions: 2
+      Environment:
+        Variables:
+          AGGREGATES_TABLE: !Ref AggregatesTable
+      LoggingConfig:
+        LogGroup: !Ref AggregatesLogs
+      Policies:
+        - DynamoDBWritePolicy:
+            TableName: !Ref AggregatesTable
+      Events:
+        Api:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Method: POST
+            Path: /v1/sync/aggregates
+            Auth:
+              Authorizer: CognitoJwt
+
+  DashboardFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Description: GET /v1/dashboard/aggregates - suppressed centre/mandal counts
+      Handler: handlers.aggregates.dashboard_handler
+      Timeout: 10
+      ReservedConcurrentExecutions: 2
+      Environment:
+        Variables:
+          AGGREGATES_TABLE: !Ref AggregatesTable
+      LoggingConfig:
+        LogGroup: !Ref AggregatesLogs
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref AggregatesTable
+      Events:
+        Api:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Method: GET
+            Path: /v1/dashboard/aggregates
+            Auth:
+              Authorizer: CognitoJwt
+
+  # ---------- Data ----------
+  AggregatesTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: centre_id, AttributeType: S }
+        - { AttributeName: period, AttributeType: S }
+      KeySchema:
+        - { AttributeName: centre_id, KeyType: HASH }
+        - { AttributeName: period, KeyType: RANGE }
+      SSESpecification:
+        SSEEnabled: true          # AWS managed KMS key (aws/dynamodb)
+      Tags:
+        - { Key: project, Value: balamitra }
+
+  # ---------- Auth ----------
+  UserPool:
+    Type: AWS::Cognito::UserPool
+    Properties:
+      UserPoolName: balamitra-users
+      AdminCreateUserConfig:
+        AllowAdminCreateUserOnly: true      # no self sign-up
+      UsernameConfiguration:
+        CaseSensitive: false
+      Policies:
+        PasswordPolicy:
+          MinimumLength: 12
+          RequireLowercase: true
+          RequireUppercase: true
+          RequireNumbers: true
+          RequireSymbols: false
+      Schema:
+        - { Name: centre_id, AttributeDataType: String, Mutable: true }
+        - { Name: mandal, AttributeDataType: String, Mutable: true }
+      UserPoolTags:
+        project: balamitra
+
+  WebClient:
+    Type: AWS::Cognito::UserPoolClient
+    Properties:
+      UserPoolId: !Ref UserPool
+      ClientName: balamitra-web
+      GenerateSecret: false
+      ExplicitAuthFlows: [ALLOW_USER_PASSWORD_AUTH, ALLOW_USER_SRP_AUTH, ALLOW_REFRESH_TOKEN_AUTH]
+      PreventUserExistenceErrors: ENABLED
+      IdTokenValidity: 60
+      AccessTokenValidity: 60
+      RefreshTokenValidity: 1
+      TokenValidityUnits: { IdToken: minutes, AccessToken: minutes, RefreshToken: days }
+      ReadAttributes: [email, "custom:centre_id", "custom:mandal"]
+      WriteAttributes: []
+
+  WorkerGroup:
+    Type: AWS::Cognito::UserPoolGroup
+    Properties:
+      UserPoolId: !Ref UserPool
+      GroupName: worker
+      Description: Anganwadi workers - sync and see their own centre
+  SupervisorGroup:
+    Type: AWS::Cognito::UserPoolGroup
+    Properties:
+      UserPoolId: !Ref UserPool
+      GroupName: supervisor
+      Description: Supervisors - see suppressed aggregates for all centres
+
+  ConnectDotsLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      RetentionInDays: 14
+  AggregatesLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      RetentionInDays: 14
   ExtractLogs:
     Type: AWS::Logs::LogGroup
     Properties:
@@ -193,3 +348,9 @@ Outputs:
     Value: !Sub https://${HttpApi}.execute-api.${AWS::Region}.amazonaws.com
   ModelId:
     Value: !Ref BedrockModelId
+  UserPoolId:
+    Value: !Ref UserPool
+  UserPoolClientId:
+    Value: !Ref WebClient
+  AggregatesTableName:
+    Value: !Ref AggregatesTable

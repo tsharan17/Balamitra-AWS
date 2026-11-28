@@ -1,0 +1,600 @@
+{
+ "synthetic": true,
+ "seed": 2026,
+ "generator": "data/generate_synthetic.py",
+ "note": "All records are fake. Not survey data.",
+ "centres": [
+  {
+   "centre_id": "AWC-SHB-01",
+   "mandal": "Shamshabad",
+   "district": "Ranga Reddy (synthetic)",
+   "period": "2026-11",
+   "counts": {
+    "children": 17,
+    "waz": {
+     "severe_low": 1,
+     "moderate_low": 0,
+     "normal": 16,
+     "high": 0,
+     "missing": 0
+    },
+    "haz": {
+     "severe_low": 1,
+     "moderate_low": 2,
+     "normal": 13,
+     "high": 1,
+     "missing": 0
+    },
+    "whz": {
+     "severe_low": 0,
+     "moderate_low": 0,
+     "normal": 17,
+     "high": 0,
+     "missing": 0
+    },
+    "observations_by_domain": {
+     "MOTOR": 20,
+     "LANGUAGE_COGNITIVE": 18,
+     "SOCIO_EMOTIONAL": 27,
+     "SELF_CARE": 21
+    },
+    "observations": 86
+   }
+  },
+  {
+   "centre_id": "AWC-SHB-02",
+   "mandal": "Shamshabad",
+   "district": "Ranga Reddy (synthetic)",
+   "period": "2026-11",
+   "counts": {
+    "children": 14,
+    "waz": {
+     "severe_low": 0,
+     "moderate_low": 1,
+     "normal": 13,
+     "high": 0,
+     "missing": 0
+    },
+    "haz": {
+     "severe_low": 0,
+     "moderate_low": 4,
+     "normal": 10,
+     "high": 0,
+     "missing": 0
+    },
+    "whz": {
+     "severe_low": 0,
+     "moderate_low": 2,
+     "normal": 12,
+     "high": 0,
+     "missing": 0
+    },
+    "observations_by_domain": {
+     "MOTOR": 19,
+     "LANGUAGE_COGNITIVE": 15,
+     "SOCIO_EMOTIONAL": 18,
+     "SELF_CARE": 14
+    },
+    "observations": 66
+   }
+  },
+  {
+   "centre_id": "AWC-SHB-03",
+   "mandal": "Shamshabad",
+   "district": "Ranga Reddy (synthetic)",
+   "period": "2026-11",
+   "counts": {
+    "children": 17,
+    "waz": {
+     "severe_low": 0,
+     "moderate_low": 0,
+     "normal": 17,
+     "high": 0,
+     "missing": 0
+    },
+    "haz": {
+     "severe_low": 1,
+     "moderate_low": 1,
+     "normal": 15,
+     "high": 0,
+     "missing": 0
+    },
+    "whz": {
+     "severe_low": 0,
+     "moderate_low": 0,
+     "normal": 17,
+     "high": 0,
+     "missing": 0
+    },
+    "observations_by_domain": {
+     "MOTOR": 19,
+     "LANGUAGE_COGNITIVE": 13,
+     "SOCIO_EMOTIONAL": 22,
+     "SELF_CARE": 20
+    },
+    "observations": 74
+   }
+  },
+  {
+   "centre_id": "AWC-SHB-04",
+   "mandal": "Shamshabad",
+   "district": "Ranga Reddy (synthetic)",
+   "period": "2026-11",
+   "counts": {
+    "children": 14,
+    "waz": {
+     "severe_low": 0,
+     "moderate_low": 0,
+     "normal": 14,
+     "high": 0,
+     "missing": 0
+    },
+    "haz": {
+     "severe_low": 0,
+     "moderate_low": 3,
+     "normal": 11,
+     "high": 0,
+     "missing": 0
+    },
+    "whz": {
+     "severe_low": 0,
+     "moderate_low": 0,
+     "normal": 13,
+     "high": 1,
+     "missing": 0
+    },
+    "observations_by_domain": {
+     "MOTOR": 22,
+     "LANGUAGE_COGNITIVE": 10,
+     "SOCIO_EMOTIONAL": 10,
+     "SELF_CARE": 23
+    },
+    "observations": 65
+   }
+  },
+  {
+   "centre_id": "AWC-MHW-01",
+   "mandal": "Maheshwaram",
+   "district": "Ranga Reddy (synthetic)",
+   "period": "2026-11",
+   "counts": {
+    "children": 20,
+    "waz": {
+     "severe_low": 0,
+     "moderate_low": 3,
+     "normal": 17,
+     "high": 0,
+     "missing": 0
+    },
+    "haz": {
+     "severe_low": 0,
+     "moderate_low": 5,
+     "normal": 15,
+     "high": 0,
+     "missing": 0
+    },
+    "whz": {
+     "severe_low": 0,
+     "moderate_low": 3,
+     "normal": 17,
+     "high": 0,
+     "missing": 0
+    },
+    "observations_by_domain": {
+     "MOTOR": 24,
+     "LANGUAGE_COGNITIVE": 28,
+     "SOCIO_EMOTIONAL": 15,
+     "SELF_CARE": 15
+    },
+    "observations": 82
+   }
+  },
+  {
+   "centre_id": "AWC-MHW-02",
+   "mandal": "Maheshwaram",
+   "district": "Ranga Reddy (synthetic)",
+   "period": "2026-11",
+   "counts": {
+    "children": 16,
+    "waz": {
+     "severe_low": 1,
+     "moderate_low": 3,
+     "normal": 12,
+     "high": 0,
+     "missing": 0
+    },
+    "haz": {
+     "severe_low": 1,
+     "moderate_low": 1,
+     "normal": 13,
+     "high": 1,
+     "missing": 0
+    },
+    "whz": {
+     "severe_low": 0,
+     "moderate_low": 3,
+     "normal": 13,
+     "high": 0,
+     "missing": 0
+    },
+    "observations_by_domain": {
+     "MOTOR": 23,
+     "LANGUAGE_COGNITIVE": 15,
+     "SOCIO_EMOTIONAL": 20,
+     "SELF_CARE": 18
+    },
+    "observations": 76
+   }
+  },
+  {
+   "centre_id": "AWC-MHW-03",
+   "mandal": "Maheshwaram",
+   "district": "Ranga Reddy (synthetic)",
+   "period": "2026-11",
+   "counts": {
+    "children": 19,
+    "waz": {
+     "severe_low": 0,
+     "moderate_low": 1,
+     "normal": 18,
+     "high": 0,
+     "missing": 0
+    },
+    "haz": {
+     "severe_low": 0,
+     "moderate_low": 5,
+     "normal": 14,
+     "high": 0,
+     "missing": 0
+    },
+    "whz": {
+     "severe_low": 1,
+     "moderate_low": 1,
+     "normal": 17,
+     "high": 0,
+     "missing": 0
+    },
+    "observations_by_domain": {
+     "MOTOR": 24,
+     "LANGUAGE_COGNITIVE": 21,
+     "SOCIO_EMOTIONAL": 21,
+     "SELF_CARE": 21
+    },
+    "observations": 87
+   }
+  },
+  {
+   "centre_id": "AWC-MHW-04",
+   "mandal": "Maheshwaram",
+   "district": "Ranga Reddy (synthetic)",
+   "period": "2026-11",
+   "counts": {
+    "children": 25,
+    "waz": {
+     "severe_low": 1,
+     "moderate_low": 4,
+     "normal": 20,
+     "high": 0,
+     "missing": 0
+    },
+    "haz": {
+     "severe_low": 1,
+     "moderate_low": 4,
+     "normal": 20,
+     "high": 0,
+     "missing": 0
+    },
+    "whz": {
+     "severe_low": 0,
+     "moderate_low": 2,
+     "normal": 23,
+     "high": 0,
+     "missing": 0
+    },
+    "observations_by_domain": {
+     "MOTOR": 27,
+     "LANGUAGE_COGNITIVE": 22,
+     "SOCIO_EMOTIONAL": 33,
+     "SELF_CARE": 33
+    },
+    "observations": 115
+   }
+  },
+  {
+   "centre_id": "AWC-CHV-01",
+   "mandal": "Chevella",
+   "district": "Ranga Reddy (synthetic)",
+   "period": "2026-11",
+   "counts": {
+    "children": 17,
+    "waz": {
+     "severe_low": 0,
+     "moderate_low": 4,
+     "normal": 13,
+     "high": 0,
+     "missing": 0
+    },
+    "haz": {
+     "severe_low": 2,
+     "moderate_low": 0,
+     "normal": 15,
+     "high": 0,
+     "missing": 0
+    },
+    "whz": {
+     "severe_low": 0,
+     "moderate_low": 2,
+     "normal": 15,
+     "high": 0,
+     "missing": 0
+    },
+    "observations_by_domain": {
+     "MOTOR": 22,
+     "LANGUAGE_COGNITIVE": 19,
+     "SOCIO_EMOTIONAL": 20,
+     "SELF_CARE": 22
+    },
+    "observations": 83
+   }
+  },
+  {
+   "centre_id": "AWC-CHV-02",
+   "mandal": "Chevella",
+   "district": "Ranga Reddy (synthetic)",
+   "period": "2026-11",
+   "counts": {
+    "children": 17,
+    "waz": {
+     "severe_low": 0,
+     "moderate_low": 4,
+     "normal": 13,
+     "high": 0,
+     "missing": 0
+    },
+    "haz": {
+     "severe_low": 0,
+     "moderate_low": 2,
+     "normal": 15,
+     "high": 0,
+     "missing": 0
+    },
+    "whz": {
+     "severe_low": 2,
+     "moderate_low": 2,
+     "normal": 13,
+     "high": 0,
+     "missing": 0
+    },
+    "observations_by_domain": {
+     "MOTOR": 15,
+     "LANGUAGE_COGNITIVE": 20,
+     "SOCIO_EMOTIONAL": 29,
+     "SELF_CARE": 18
+    },
+    "observations": 82
+   }
+  },
+  {
+   "centre_id": "AWC-CHV-03",
+   "mandal": "Chevella",
+   "district": "Ranga Reddy (synthetic)",
+   "period": "2026-11",
+   "counts": {
+    "children": 15,
+    "waz": {
+     "severe_low": 1,
+     "moderate_low": 1,
+     "normal": 13,
+     "high": 0,
+     "missing": 0
+    },
+    "haz": {
+     "severe_low": 2,
+     "moderate_low": 1,
+     "normal": 12,
+     "high": 0,
+     "missing": 0
+    },
+    "whz": {
+     "severe_low": 0,
+     "moderate_low": 1,
+     "normal": 14,
+     "high": 0,
+     "missing": 0
+    },
+    "observations_by_domain": {
+     "MOTOR": 11,
+     "LANGUAGE_COGNITIVE": 15,
+     "SOCIO_EMOTIONAL": 21,
+     "SELF_CARE": 20
+    },
+    "observations": 67
+   }
+  },
+  {
+   "centre_id": "AWC-CHV-04",
+   "mandal": "Chevella",
+   "district": "Ranga Reddy (synthetic)",
+   "period": "2026-11",
+   "counts": {
+    "children": 27,
+    "waz": {
+     "severe_low": 0,
+     "moderate_low": 4,
+     "normal": 23,
+     "high": 0,
+     "missing": 0
+    },
+    "haz": {
+     "severe_low": 2,
+     "moderate_low": 5,
+     "normal": 19,
+     "high": 1,
+     "missing": 0
+    },
+    "whz": {
+     "severe_low": 0,
+     "moderate_low": 1,
+     "normal": 26,
+     "high": 0,
+     "missing": 0
+    },
+    "observations_by_domain": {
+     "MOTOR": 30,
+     "LANGUAGE_COGNITIVE": 33,
+     "SOCIO_EMOTIONAL": 26,
+     "SELF_CARE": 37
+    },
+    "observations": 126
+   }
+  },
+  {
+   "centre_id": "AWC-IBP-01",
+   "mandal": "Ibrahimpatnam",
+   "district": "Ranga Reddy (synthetic)",
+   "period": "2026-11",
+   "counts": {
+    "children": 22,
+    "waz": {
+     "severe_low": 0,
+     "moderate_low": 2,
+     "normal": 20,
+     "high": 0,
+     "missing": 0
+    },
+    "haz": {
+     "severe_low": 1,
+     "moderate_low": 1,
+     "normal": 20,
+     "high": 0,
+     "missing": 0
+    },
+    "whz": {
+     "severe_low": 0,
+     "moderate_low": 1,
+     "normal": 21,
+     "high": 0,
+     "missing": 0
+    },
+    "observations_by_domain": {
+     "MOTOR": 22,
+     "LANGUAGE_COGNITIVE": 26,
+     "SOCIO_EMOTIONAL": 31,
+     "SELF_CARE": 21
+    },
+    "observations": 100
+   }
+  },
+  {
+   "centre_id": "AWC-IBP-02",
+   "mandal": "Ibrahimpatnam",
+   "district": "Ranga Reddy (synthetic)",
+   "period": "2026-11",
+   "counts": {
+    "children": 18,
+    "waz": {
+     "severe_low": 1,
+     "moderate_low": 3,
+     "normal": 14,
+     "high": 0,
+     "missing": 0
+    },
+    "haz": {
+     "severe_low": 1,
+     "moderate_low": 4,
+     "normal": 13,
+     "high": 0,
+     "missing": 0
+    },
+    "whz": {
+     "severe_low": 0,
+     "moderate_low": 2,
+     "normal": 16,
+     "high": 0,
+     "missing": 0
+    },
+    "observations_by_domain": {
+     "MOTOR": 18,
+     "LANGUAGE_COGNITIVE": 19,
+     "SOCIO_EMOTIONAL": 26,
+     "SELF_CARE": 15
+    },
+    "observations": 78
+   }
+  },
+  {
+   "centre_id": "AWC-IBP-03",
+   "mandal": "Ibrahimpatnam",
+   "district": "Ranga Reddy (synthetic)",
+   "period": "2026-11",
+   "counts": {
+    "children": 24,
+    "waz": {
+     "severe_low": 0,
+     "moderate_low": 4,
+     "normal": 20,
+     "high": 0,
+     "missing": 0
+    },
+    "haz": {
+     "severe_low": 1,
+     "moderate_low": 3,
+     "normal": 19,
+     "high": 1,
+     "missing": 0
+    },
+    "whz": {
+     "severe_low": 0,
+     "moderate_low": 1,
+     "normal": 23,
+     "high": 0,
+     "missing": 0
+    },
+    "observations_by_domain": {
+     "MOTOR": 32,
+     "LANGUAGE_COGNITIVE": 29,
+     "SOCIO_EMOTIONAL": 20,
+     "SELF_CARE": 35
+    },
+    "observations": 116
+   }
+  },
+  {
+   "centre_id": "AWC-IBP-04",
+   "mandal": "Ibrahimpatnam",
+   "district": "Ranga Reddy (synthetic)",
+   "period": "2026-11",
+   "counts": {
+    "children": 25,
+    "waz": {
+     "severe_low": 0,
+     "moderate_low": 1,
+     "normal": 24,
+     "high": 0,
+     "missing": 0
+    },
+    "haz": {
+     "severe_low": 1,
+     "moderate_low": 2,
+     "normal": 22,
+     "high": 0,
+     "missing": 0
+    },
+    "whz": {
+     "severe_low": 0,
+     "moderate_low": 2,
+     "normal": 23,
+     "high": 0,
+     "missing": 0
+    },
+    "observations_by_domain": {
+     "MOTOR": 18,
+     "LANGUAGE_COGNITIVE": 26,
+     "SOCIO_EMOTIONAL": 41,
+     "SELF_CARE": 31
+    },
+    "observations": 116
+   }
+  }
+ ]
+}

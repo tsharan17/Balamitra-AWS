@@ -7,7 +7,7 @@ set -euo pipefail
 REGION="${REGION:-ap-southeast-2}"   # Free plan projects for India are placed in Sydney
 STACK="${STACK:-balamitra-backend}"
 MODEL_ID="${MODEL_ID:-google.gemma-3-27b-it}"
-ALLOWED_ORIGIN="${ALLOWED_ORIGIN:-*}"
+ALLOWED_ORIGIN="${ALLOWED_ORIGIN:-https://main.d2h4jjnb2ynnns.amplifyapp.com}"
 ALARM_EMAIL="${ALARM_EMAIL:-}"
 
 AWS="${AWS:-aws}"

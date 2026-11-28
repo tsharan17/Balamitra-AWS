@@ -1,0 +1,627 @@
+{
+ "synthetic": true,
+ "seed": 2026,
+ "generator": "data/generate_synthetic.py",
+ "note": "All records are fake. Not survey data.",
+ "centre_id": "AWC-SHB-01",
+ "children": [
+  {
+   "pid": "p_49a047dc",
+   "centre_id": "AWC-SHB-01",
+   "names": {
+    "en": "Varshini",
+    "te": "వర్షిణి",
+    "hi": "वर्षिणी"
+   },
+   "caregiver": {
+    "en": "Anitha",
+    "te": "అనిత",
+    "hi": "अनीता"
+   },
+   "sex": "F",
+   "age_months": 47,
+   "weight_kg": 13.7,
+   "height_cm": 98.9,
+   "growth": {
+    "age_days": 1431,
+    "waz": -1.1,
+    "haz": -0.76,
+    "whz": -0.95,
+    "bands": {
+     "weight_for_age": "normal",
+     "height_for_age": "normal",
+     "weight_for_height": "normal"
+    },
+    "overall": "normal",
+    "standard": "WHO Child Growth Standards 2006"
+   },
+   "history": [
+    {
+     "days_ago": 30,
+     "foods": [
+      "Vegetables"
+     ],
+     "observation": "Could not yet hop on one foot",
+     "domain": "MOTOR"
+    },
+    {
+     "days_ago": 22,
+     "foods": [
+      "Banana",
+      "Ragi malt"
+     ],
+     "observation": "Cried when the mother left",
+     "domain": "SOCIO_EMOTIONAL"
+    },
+    {
+     "days_ago": 14,
+     "foods": [
+      "Dal",
+      "Upma"
+     ],
+     "observation": "Stacked 5 blocks",
+     "domain": "MOTOR"
+    },
+    {
+     "days_ago": 11,
+     "foods": [
+      "Milk",
+      "Roti",
+      "Upma"
+     ],
+     "observation": "Washed hands without help",
+     "domain": "SELF_CARE"
+    }
+   ]
+  },
+  {
+   "pid": "p_4041f5ee",
+   "centre_id": "AWC-SHB-01",
+   "names": {
+    "en": "Pranitha",
+    "te": "ప్రణీత",
+    "hi": "प्रणीता"
+   },
+   "caregiver": {
+    "en": "Shailaja",
+    "te": "శైలజ",
+    "hi": "शैलजा"
+   },
+   "sex": "F",
+   "age_months": 51,
+   "weight_kg": 13.0,
+   "height_cm": 98.7,
+   "growth": {
+    "age_days": 1552,
+    "waz": -1.81,
+    "haz": -1.31,
+    "whz": -1.52,
+    "bands": {
+     "weight_for_age": "normal",
+     "height_for_age": "normal",
+     "weight_for_height": "normal"
+    },
+    "overall": "normal",
+    "standard": "WHO Child Growth Standards 2006"
+   },
+   "history": [
+    {
+     "days_ago": 36,
+     "foods": [
+      "Upma"
+     ],
+     "observation": "Kept the plate back after eating",
+     "domain": "SELF_CARE"
+    },
+    {
+     "days_ago": 28,
+     "foods": [
+      "Dal",
+      "Khichdi",
+      "Vegetables"
+     ],
+     "observation": "Sorted bottle caps by colour",
+     "domain": "LANGUAGE_COGNITIVE"
+    },
+    {
+     "days_ago": 24,
+     "foods": [
+      "Rice",
+      "Upma",
+      "Vegetables"
+     ],
+     "observation": "Helped a younger child",
+     "domain": "SOCIO_EMOTIONAL"
+    },
+    {
+     "days_ago": 14,
+     "foods": [
+      "Upma",
+      "Vegetables"
+     ],
+     "observation": "Kept the plate back after eating",
+     "domain": "SELF_CARE"
+    },
+    {
+     "days_ago": 10,
+     "foods": [
+      "Dal",
+      "Khichdi"
+     ],
+     "observation": "Helped a younger child",
+     "domain": "SOCIO_EMOTIONAL"
+    }
+   ]
+  },
+  {
+   "pid": "p_730b89dc",
+   "centre_id": "AWC-SHB-01",
+   "names": {
+    "en": "Sindhu",
+    "te": "సింధు",
+    "hi": "सिंधु"
+   },
+   "caregiver": {
+    "en": "Lavanya",
+    "te": "లావణ్య",
+    "hi": "लावण्या"
+   },
+   "sex": "F",
+   "age_months": 41,
+   "weight_kg": 12.0,
+   "height_cm": 95.7,
+   "growth": {
+    "age_days": 1248,
+    "waz": -1.63,
+    "haz": -0.67,
+    "whz": -1.83,
+    "bands": {
+     "weight_for_age": "normal",
+     "height_for_age": "normal",
+     "weight_for_height": "normal"
+    },
+    "overall": "normal",
+    "standard": "WHO Child Growth Standards 2006"
+   },
+   "history": [
+    {
+     "days_ago": 45,
+     "foods": [
+      "Dal",
+      "Milk"
+     ],
+     "observation": "Took turns in the ball game",
+     "domain": "SOCIO_EMOTIONAL"
+    },
+    {
+     "days_ago": 38,
+     "foods": [
+      "Khichdi"
+     ],
+     "observation": "Took turns in the ball game",
+     "domain": "SOCIO_EMOTIONAL"
+    },
+    {
+     "days_ago": 30,
+     "foods": [
+      "Dal",
+      "Upma"
+     ],
+     "observation": "Threaded 6 large beads",
+     "domain": "MOTOR"
+    },
+    {
+     "days_ago": 24,
+     "foods": [
+      "Upma",
+      "Vegetables"
+     ],
+     "observation": "Took turns in the ball game",
+     "domain": "SOCIO_EMOTIONAL"
+    },
+    {
+     "days_ago": 15,
+     "foods": [
+      "Roti",
+      "Upma",
+      "Vegetables"
+     ],
+     "observation": "Held a crayon with a full-hand grip",
+     "domain": "MOTOR"
+    },
+    {
+     "days_ago": 10,
+     "foods": [
+      "Banana"
+     ],
+     "observation": "Needed help to put on slippers",
+     "domain": "SELF_CARE"
+    }
+   ]
+  },
+  {
+   "pid": "p_6af38f6c",
+   "centre_id": "AWC-SHB-01",
+   "names": {
+    "en": "Vamshi",
+    "te": "వంశీ",
+    "hi": "वंशी"
+   },
+   "caregiver": {
+    "en": "Padma",
+    "te": "పద్మ",
+    "hi": "पद्मा"
+   },
+   "sex": "M",
+   "age_months": 34,
+   "weight_kg": 9.6,
+   "height_cm": 82.4,
+   "growth": {
+    "age_days": 1035,
+    "waz": -3.17,
+    "haz": -3.42,
+    "whz": -1.76,
+    "bands": {
+     "weight_for_age": "severe_low",
+     "height_for_age": "severe_low",
+     "weight_for_height": "normal"
+    },
+    "overall": "needs_review",
+    "standard": "WHO Child Growth Standards 2006"
+   },
+   "history": [
+    {
+     "days_ago": 22,
+     "foods": [
+      "Egg",
+      "Milk",
+      "Upma"
+     ],
+     "observation": "Needed help to put on slippers",
+     "domain": "SELF_CARE"
+    },
+    {
+     "days_ago": 16,
+     "foods": [
+      "Rice"
+     ],
+     "observation": "Cried when the mother left",
+     "domain": "SOCIO_EMOTIONAL"
+    },
+    {
+     "days_ago": 8,
+     "foods": [
+      "Roti"
+     ],
+     "observation": "Named 6 colours",
+     "domain": "LANGUAGE_COGNITIVE"
+    }
+   ]
+  },
+  {
+   "pid": "p_b600860c",
+   "centre_id": "AWC-SHB-01",
+   "names": {
+    "en": "Sathvik",
+    "te": "సాత్విక్",
+    "hi": "सात्विक"
+   },
+   "caregiver": {
+    "en": "Manjula",
+    "te": "మంజుల",
+    "hi": "मंजुला"
+   },
+   "sex": "M",
+   "age_months": 56,
+   "weight_kg": 14.1,
+   "height_cm": 104.2,
+   "growth": {
+    "age_days": 1704,
+    "waz": -1.73,
+    "haz": -0.79,
+    "whz": -1.99,
+    "bands": {
+     "weight_for_age": "normal",
+     "height_for_age": "normal",
+     "weight_for_height": "normal"
+    },
+    "overall": "normal",
+    "standard": "WHO Child Growth Standards 2006"
+   },
+   "history": [
+    {
+     "days_ago": 42,
+     "foods": [
+      "Rice",
+      "Upma",
+      "Vegetables"
+     ],
+     "observation": "Joined the counting rhyme",
+     "domain": "LANGUAGE_COGNITIVE"
+    },
+    {
+     "days_ago": 38,
+     "foods": [
+      "Dal",
+      "Khichdi",
+      "Milk"
+     ],
+     "observation": "Shared toys with a friend",
+     "domain": "SOCIO_EMOTIONAL"
+    },
+    {
+     "days_ago": 32,
+     "foods": [
+      "Egg",
+      "Milk",
+      "Roti"
+     ],
+     "observation": "Kept the plate back after eating",
+     "domain": "SELF_CARE"
+    },
+    {
+     "days_ago": 23,
+     "foods": [
+      "Banana",
+      "Ragi malt",
+      "Upma"
+     ],
+     "observation": "Washed hands without help",
+     "domain": "SELF_CARE"
+    },
+    {
+     "days_ago": 14,
+     "foods": [
+      "Ragi malt",
+      "Rice"
+     ],
+     "observation": "Stacked 6 blocks",
+     "domain": "MOTOR"
+    },
+    {
+     "days_ago": 8,
+     "foods": [
+      "Khichdi",
+      "Milk",
+      "Rice"
+     ],
+     "observation": "Washed hands without help",
+     "domain": "SELF_CARE"
+    }
+   ]
+  },
+  {
+   "pid": "p_d90e013a",
+   "centre_id": "AWC-SHB-01",
+   "names": {
+    "en": "Charan",
+    "te": "చరణ్",
+    "hi": "चरण"
+   },
+   "caregiver": {
+    "en": "Shailaja",
+    "te": "శైలజ",
+    "hi": "शैलजा"
+   },
+   "sex": "M",
+   "age_months": 39,
+   "weight_kg": 16.1,
+   "height_cm": 95.6,
+   "growth": {
+    "age_days": 1187,
+    "waz": 0.66,
+    "haz": -0.63,
+    "whz": 1.52,
+    "bands": {
+     "weight_for_age": "normal",
+     "height_for_age": "normal",
+     "weight_for_height": "normal"
+    },
+    "overall": "normal",
+    "standard": "WHO Child Growth Standards 2006"
+   },
+   "history": [
+    {
+     "days_ago": 31,
+     "foods": [
+      "Vegetables"
+     ],
+     "observation": "Needed help to put on slippers",
+     "domain": "SELF_CARE"
+    },
+    {
+     "days_ago": 24,
+     "foods": [
+      "Banana",
+      "Upma"
+     ],
+     "observation": "Ate the meal alone",
+     "domain": "SELF_CARE"
+    },
+    {
+     "days_ago": 17,
+     "foods": [
+      "Egg",
+      "Ragi malt"
+     ],
+     "observation": "Ran and jumped in the yard",
+     "domain": "MOTOR"
+    },
+    {
+     "days_ago": 8,
+     "foods": [
+      "Banana",
+      "Khichdi"
+     ],
+     "observation": "Said a 3-word sentence",
+     "domain": "LANGUAGE_COGNITIVE"
+    }
+   ]
+  },
+  {
+   "pid": "p_6a1e860d",
+   "centre_id": "AWC-SHB-01",
+   "names": {
+    "en": "Sai Teja",
+    "te": "సాయి తేజ",
+    "hi": "साई तेजा"
+   },
+   "caregiver": {
+    "en": "Padma",
+    "te": "పద్మ",
+    "hi": "पद्मा"
+   },
+   "sex": "M",
+   "age_months": 11,
+   "weight_kg": 8.3,
+   "height_cm": 74.8,
+   "growth": {
+    "age_days": 335,
+    "waz": -1.15,
+    "haz": 0.11,
+    "whz": -1.62,
+    "bands": {
+     "weight_for_age": "normal",
+     "height_for_age": "normal",
+     "weight_for_height": "normal"
+    },
+    "overall": "normal",
+    "standard": "WHO Child Growth Standards 2006"
+   },
+   "history": [
+    {
+     "days_ago": 44,
+     "foods": [
+      "Dal",
+      "Rice"
+     ],
+     "observation": "Sorted bottle caps by colour",
+     "domain": "LANGUAGE_COGNITIVE"
+    },
+    {
+     "days_ago": 39,
+     "foods": [
+      "Banana",
+      "Dal"
+     ],
+     "observation": "Held a crayon with a full-hand grip",
+     "domain": "MOTOR"
+    },
+    {
+     "days_ago": 29,
+     "foods": [
+      "Rice"
+     ],
+     "observation": "Needed help to put on slippers",
+     "domain": "SELF_CARE"
+    },
+    {
+     "days_ago": 25,
+     "foods": [
+      "Dal"
+     ],
+     "observation": "Cried when the mother left",
+     "domain": "SOCIO_EMOTIONAL"
+    },
+    {
+     "days_ago": 14,
+     "foods": [
+      "Banana",
+      "Milk",
+      "Vegetables"
+     ],
+     "observation": "Said a 3-word sentence",
+     "domain": "LANGUAGE_COGNITIVE"
+    },
+    {
+     "days_ago": 7,
+     "foods": [
+      "Egg",
+      "Ragi malt"
+     ],
+     "observation": "Said a 3-word sentence",
+     "domain": "LANGUAGE_COGNITIVE"
+    }
+   ]
+  },
+  {
+   "pid": "p_2980f7bd",
+   "centre_id": "AWC-SHB-01",
+   "names": {
+    "en": "Karthik",
+    "te": "కార్తీక్",
+    "hi": "कार्तिक"
+   },
+   "caregiver": {
+    "en": "Swapna",
+    "te": "స్వప్న",
+    "hi": "स्वप्ना"
+   },
+   "sex": "M",
+   "age_months": 21,
+   "weight_kg": 10.7,
+   "height_cm": 83.6,
+   "growth": {
+    "age_days": 639,
+    "waz": -0.68,
+    "haz": -0.53,
+    "whz": -0.53,
+    "bands": {
+     "weight_for_age": "normal",
+     "height_for_age": "normal",
+     "weight_for_height": "normal"
+    },
+    "overall": "normal",
+    "standard": "WHO Child Growth Standards 2006"
+   },
+   "history": [
+    {
+     "days_ago": 39,
+     "foods": [
+      "Milk",
+      "Vegetables"
+     ],
+     "observation": "Stacked 2 blocks",
+     "domain": "MOTOR"
+    },
+    {
+     "days_ago": 30,
+     "foods": [
+      "Banana",
+      "Dal"
+     ],
+     "observation": "Took turns in the ball game",
+     "domain": "SOCIO_EMOTIONAL"
+    },
+    {
+     "days_ago": 24,
+     "foods": [
+      "Ragi malt",
+      "Rice"
+     ],
+     "observation": "Took turns in the ball game",
+     "domain": "SOCIO_EMOTIONAL"
+    },
+    {
+     "days_ago": 18,
+     "foods": [
+      "Dal",
+      "Khichdi"
+     ],
+     "observation": "Did not answer when asked to name fruits",
+     "domain": "LANGUAGE_COGNITIVE"
+    },
+    {
+     "days_ago": 10,
+     "foods": [
+      "Khichdi",
+      "Rice",
+      "Roti"
+     ],
+     "observation": "Cried when the mother left",
+     "domain": "SOCIO_EMOTIONAL"
+    }
+   ]
+  }
+ ]
+}
