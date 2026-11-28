@@ -50,6 +50,9 @@ def test_extract_happy_path_and_privacy(capsys):
     assert rec["weight_kg"] == 12.4 and rec["height_cm"] is None   # height not spoken
     assert rec["foods"] == ["Rice", "Dal"]
     assert body["engine"]["provider"] == "amazon-bedrock"
+    # WHO z-score computed server-side from the spoken weight + de-identified age/sex
+    assert body["growth"]["waz"] is not None and body["growth"]["haz"] is None
+    assert body["growth"]["standard"].startswith("WHO")
     # phone number never reached the model
     sent = fake.calls[0]["messages"][0]["content"][0]["text"]
     assert "9876543210" not in sent and "<PHONE>" in sent

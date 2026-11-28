@@ -30,7 +30,7 @@ Globals:
   Function:
     Runtime: python3.12
     Architectures: [arm64]
-    MemorySize: 256
+    MemorySize: 512
     Timeout: 25
     CodeUri: src/
     Environment:

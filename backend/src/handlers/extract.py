@@ -5,7 +5,7 @@ Request : {"transcript": str, "language": "te"|"hi"|"en",
 Response: {"record": {...}, "engine": {...}, "deidentification": {...}}
 503 on any Bedrock problem -> the client falls back to its offline parser.
 """
-from balamitra import guardrail, llm, prompts, validate
+from balamitra import guardrail, llm, prompts, validate, who_lms
 from balamitra.deidentify import deidentify
 from balamitra.http import api_handler
 
@@ -32,8 +32,13 @@ def handler(body, event):
 
     record = validate.normalize_extraction(raw, deid.text)
     record, rewrites = guardrail.sanitize_obj(record, lang)
+    growth = None
+    if "age_months" in child and "sex" in child and (record["weight_kg"] or record["height_cm"]):
+        growth = who_lms.assess(child["age_months"], child["sex"],
+                                record["weight_kg"], record["height_cm"]).to_dict()
     return 200, {
         "record": record,
+        "growth": growth,
         "engine": {**meta, "label": "Cloud LLM (Amazon Bedrock)"},
         "deidentification": {"server_side_replacements": deid.counts},
         "guardrail": {"rewrites": rewrites},

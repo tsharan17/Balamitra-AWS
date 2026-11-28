@@ -41,6 +41,15 @@ def _get_client():
     return _client
 
 
+def warm() -> None:
+    """Create the boto3 client during the Lambda init phase (faster cold starts)."""
+    if os.environ.get("AWS_LAMBDA_FUNCTION_NAME"):
+        try:
+            _get_client()
+        except Exception:
+            pass
+
+
 def set_client(client) -> None:
     """Inject a fake client (tests)."""
     global _client
@@ -95,3 +104,6 @@ def converse_json(prompt: str, max_tokens: int = 400, temperature: float = 0.2) 
         "stop_reason": resp.get("stopReason"),
     }
     return parse_json_object(text), meta
+
+
+warm()
