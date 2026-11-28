@@ -17,8 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "17"
@@ -26,9 +26,25 @@ jobs:
         with:
           gradle-version: "8.10.2"
       - name: JVM unit tests (WHO z-scores, de-identification, aggregates, demo seed, engines)
-        run: gradle -p android testDebugUnitTest --stacktrace
+        shell: bash
+        run: |
+          set -o pipefail
+          gradle -p android testDebugUnitTest --console=plain 2>&1 | tee gradle-test.log
       - name: Build debug APK
-        run: gradle -p android assembleDebug --stacktrace
+        shell: bash
+        run: |
+          set -o pipefail
+          gradle -p android assembleDebug --console=plain 2>&1 | tee gradle-build.log
+      - name: Publish build errors as annotations (logs need a login; annotations are public)
+        if: failure()
+        shell: bash
+        run: |
+          cat gradle-*.log 2>/dev/null | grep -E "^e: |FAILED|What went wrong|> |Exception|expected:<|AssertionError" | grep -v "^> Task" | head -300 > errs.txt || true
+          split -l 30 errs.txt chunk_ || true
+          for f in $(ls chunk_* 2>/dev/null | head -10); do
+            msg=$(sed -e 's/%/%25/g' "$f" | awk '{printf "%s%%0A", $0}')
+            echo "::error title=gradle ${f}::${msg}"
+          done
       - name: Collect APK
         run: cp android/app/build/outputs/apk/debug/app-debug.apk balamitra-debug.apk
       - uses: actions/upload-artifact@v4
