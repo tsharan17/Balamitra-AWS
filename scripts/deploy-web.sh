@@ -14,6 +14,17 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT/web"
 npm run build
 
+APP_ID="$("$AWS" amplify list-apps --region "$REGION" --query "apps[?name=='$APP_NAME'].appId | [0]" --output text | tr -d '\r')"
+
+# Keep the previous build's hashed files: a phone that still has the old page cached
+# would otherwise get a 404 for its stylesheet and show the page unstyled.
+if [ -n "$APP_ID" ] && [ "$APP_ID" != "None" ]; then
+  LIVE="https://$BRANCH.$APP_ID.amplifyapp.com"
+  for a in $(curl -s "$LIVE/" | grep -o '/assets/[A-Za-z0-9._-]*' | sort -u); do
+    [ -f "dist$a" ] || curl -sf "$LIVE$a" -o "dist$a" || true
+  done
+fi
+
 ZIP="$(mktemp -d)/web.zip"
 # Zip with forward-slash paths (Amplify requires them).
 "$PY" - "$ROOT/web/dist" "$ZIP" <<'EOF'
@@ -26,7 +37,6 @@ with zipfile.ZipFile(dst, "w", zipfile.ZIP_DEFLATED) as z:
             z.write(full, os.path.relpath(full, src).replace(os.sep, "/"))
 EOF
 
-APP_ID="$("$AWS" amplify list-apps --region "$REGION" --query "apps[?name=='$APP_NAME'].appId | [0]" --output text)"
 if [ -z "$APP_ID" ] || [ "$APP_ID" = "None" ]; then
   APP_ID="$("$AWS" amplify create-app --region "$REGION" --name "$APP_NAME" --platform WEB \
     --tags project=balamitra \
@@ -34,6 +44,14 @@ if [ -z "$APP_ID" ] || [ "$APP_ID" = "None" ]; then
     --query app.appId --output text)"
   echo "Created Amplify app $APP_ID"
 fi
+# Browsers must re-check the page on every visit, so they never pair an old page with new files.
+"$AWS" amplify update-app --region "$REGION" --app-id "$APP_ID" --custom-headers "$(printf '%s\n' \
+  'customHeaders:' \
+  "  - pattern: '**'" \
+  '    headers:' \
+  '      - key: Cache-Control' \
+  '        value: no-cache')" >/dev/null
+
 if ! "$AWS" amplify get-branch --region "$REGION" --app-id "$APP_ID" --branch-name "$BRANCH" >/dev/null 2>&1; then
   "$AWS" amplify create-branch --region "$REGION" --app-id "$APP_ID" --branch-name "$BRANCH" --stage PRODUCTION >/dev/null
 fi
