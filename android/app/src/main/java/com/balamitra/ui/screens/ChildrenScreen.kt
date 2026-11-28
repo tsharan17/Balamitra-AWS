@@ -149,8 +149,7 @@ fun ChildrenScreen(
                 child.motherName.lowercase().contains(q) ||
                 child.enrollmentId.lowercase().contains(q) ||
                 child.villageWard.lowercase().contains(q) ||
-                (child.specialNeedsTitle?.lowercase()?.contains(q) == true) ||
-                child.aadhaarLast4.contains(q)
+                (child.specialNeedsTitle?.lowercase()?.contains(q) == true)
             }
         }
 
@@ -251,9 +250,9 @@ fun ChildrenScreen(
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
                                 text = when (lang) {
-                                    Language.TELUGU -> "బాచుపల్లి-1 అంగన్‌వాడీ కేంద్రం (కోడ్: 3601050201)"
-                                    Language.HINDI -> "बाचुपल्ली-1 आंगनवाड़ी केंद्र (कोड: 3601050201)"
-                                    Language.ENGLISH -> "Bachupally-1 AWC Centre (Code: 3601050201)"
+                                    Language.TELUGU -> "డెమో అంగన్‌వాడీ కేంద్రం 1 (AWC-SHB-01, కల్పిత)"
+                                    Language.HINDI -> "डेमो आंगनवाड़ी केंद्र 1 (AWC-SHB-01, काल्पनिक)"
+                                    Language.ENGLISH -> "Demo Anganwadi Centre 1 (AWC-SHB-01, synthetic)"
                                 },
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Bold,
@@ -664,9 +663,9 @@ fun ChildrenScreen(
                                     color = Color(0xFF566573)
                                 )
 
-                                // Official ICDS / Poshan ID & Aadhaar
+                                // Pseudonymous id (no Aadhaar is collected)
                                 Text(
-                                    text = "🆔 ${child.enrollmentId} • ${child.villageWard} • ఆధార్: •••• ${child.aadhaarLast4}",
+                                    text = "🆔 ${child.pid} • ${child.villageWard}",
                                     fontSize = 10.sp,
                                     color = Color(0xFF95A5A6)
                                 )

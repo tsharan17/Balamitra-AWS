@@ -60,7 +60,7 @@ class MainActivity : ComponentActivity() {
 
     private val viewModel: BalamitraViewModel by viewModels {
         val app = application as BalamitraApplication
-        BalamitraViewModelFactory(app.repository)
+        BalamitraViewModelFactory(app.repository, app)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -286,6 +286,7 @@ fun BalamitraApp(
                     childName = state.selectedChild?.name ?: "Child",
                     messageText = state.parentExplanationText,
                     homeTip = state.parentHomeTip,
+                    engineLabel = state.parentEngineLabel,
                     currentLanguage = state.parentExplainLanguage,
                     onLanguageSelected = { lang ->
                         viewModel.setParentExplainLanguage(lang)

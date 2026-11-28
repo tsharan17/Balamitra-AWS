@@ -104,7 +104,7 @@ fun AddChildDialog(
     var gender by remember { mutableStateOf("M") }
     var fatherName by remember { mutableStateOf("") }
     var motherName by remember { mutableStateOf("") }
-    var villageWard by remember { mutableStateOf("Bachupally Ward-1") }
+    var villageWard by remember { mutableStateOf("") }
     var weightKgText by remember { mutableStateOf("12.5") }
     var heightCmText by remember { mutableStateOf("92.0") }
     var baselineNotes by remember { mutableStateOf("") }
@@ -275,7 +275,7 @@ fun AddChildDialog(
                                         color = DeepBlack
                                     )
                                     Text(
-                                        text = "Bachupally Anganwadi Center",
+                                        text = "Demo Anganwadi Centre 1 (synthetic)",
                                         fontSize = 11.sp,
                                         color = Color(0xFF555555)
                                     )

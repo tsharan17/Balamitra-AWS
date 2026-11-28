@@ -174,7 +174,7 @@ fun AttendanceDialog(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     items(state.children) { child ->
-                        val isPresent = state.attendanceMap[child.id] ?: true
+                        val isPresent = state.attendanceMap[child.id] ?: false
 
                         Surface(
                             shape = RoundedCornerShape(10.dp),

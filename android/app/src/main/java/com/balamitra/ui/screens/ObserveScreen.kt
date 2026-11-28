@@ -494,9 +494,9 @@ fun ObserveScreen(
         // Quick 1-Tap Voice Simulation Pills (Telugu, Hindi, English)
         Text(
             text = when (speechLanguage) {
-                Language.TELUGU -> "త్వరిత వాయిస్ పరీక్ష (Quick Voice Test - Zero Data):"
-                Language.HINDI -> "त्वरित आवाज परीक्षण (Quick Voice Test - Zero Data):"
-                Language.ENGLISH -> "Quick Voice Test (100% Offline / Zero Data):"
+                Language.TELUGU -> "నమూనా నోట్ (టైప్ చేసి, మాటలాగే ప్రాసెస్ చేస్తుంది):"
+                Language.HINDI -> "नमूना नोट (टाइप होकर, बोली की तरह प्रोसेस होता है):"
+                Language.ENGLISH -> "Sample note (typed in, then processed like speech):"
             },
             fontSize = 11.sp,
             fontWeight = FontWeight.SemiBold,
@@ -508,11 +508,11 @@ fun ObserveScreen(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
-            val childDisplayName = selectedChild?.name ?: "రవి"
+            val childDisplayName = selectedChild?.name ?: "-"
             listOf(
-                Triple("🗣️ తెలుగు", Language.TELUGU, "$childDisplayName ఈరోజు 12.8 కిలోలు ఉన్నాడు, పప్పు అన్నం తిన్నాడు మరియు నీలం బంతిని గుర్తించి పట్టుకున్నాడు."),
-                Triple("🗣️ हिंदी", Language.HINDI, "$childDisplayName ने आज दाल और चावल खाया, वजन 12.8 किलो है और तीन कप संतुलित रूप से जमाए।"),
-                Triple("🗣️ English", Language.ENGLISH, "$childDisplayName ate dal and rice today, weighed 12.8 kg and completed the motor balance activity independently.")
+                Triple("తెలుగు", Language.TELUGU, "$childDisplayName ఈరోజు పప్పు అన్నం తిన్నారు, మూడు గ్లాసులు సొంతంగా పేర్చారు."),
+                Triple("हिंदी", Language.HINDI, "$childDisplayName ने आज दाल चावल खाया और तीन गिलास खुद जमाए।"),
+                Triple("English", Language.ENGLISH, "$childDisplayName ate dal and rice today and stacked three cups without help.")
             ).forEach { (pillLabel, lang, sampleText) ->
                 Box(
                     modifier = Modifier
@@ -587,7 +587,7 @@ fun ObserveScreen(
                             .padding(horizontal = 8.dp, vertical = 3.dp)
                     ) {
                         Text(
-                            text = "100% Offline",
+                            text = if (state.isOfflineProofActive) "Offline fallback" else "Cloud LLM",
                             fontSize = 10.sp,
                             color = Color(0xFF117A65),
                             fontWeight = FontWeight.Bold,
@@ -642,9 +642,9 @@ fun ObserveScreen(
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
                         text = when (state.currentLanguage) {
-                            Language.TELUGU -> "ఆన్-డివైస్ AI తో విశ్లేషించండి"
-                            Language.HINDI -> "ऑन-डिवाइस AI से विश्लेषण करें"
-                            Language.ENGLISH -> "Analyze with On-Device AI"
+                            Language.TELUGU -> "రికార్డుగా మార్చండి"
+                            Language.HINDI -> "रिकॉर्ड बनाएँ"
+                            Language.ENGLISH -> "Make structured record"
                         },
                         color = DeepBlack,
                         fontWeight = FontWeight.Bold,
@@ -655,87 +655,6 @@ fun ObserveScreen(
         }
 
         Spacer(modifier = Modifier.height(16.dp))
-
-        // MULTI-CHILD REALISTIC OBSERVATION TEST BENCH
-        Card(
-            colors = CardDefaults.cardColors(containerColor = Color(0xFFF8F9F9)),
-            shape = RoundedCornerShape(14.dp),
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Column(modifier = Modifier.padding(14.dp)) {
-                Text(
-                    text = when (state.currentLanguage) {
-                        Language.TELUGU -> "వివిధ పిల్లల వాస్తవిక ఉదాహరణలను పరీక్షించండి (ట్యాప్ చేయండి):"
-                        Language.HINDI -> "विभिन्न बच्चों के वास्तविक उदाहरण आज़माएँ (टैप करें):"
-                        Language.ENGLISH -> "Try Real-World Examples for Any Child (Tap to Test):"
-                    },
-                    style = MaterialTheme.typography.labelLarge,
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = DeepBlack
-                )
-
-                Spacer(modifier = Modifier.height(10.dp))
-
-                // Scenario 1: Ananya (3y)
-                val ananyaText = when (speechLanguage) {
-                    Language.TELUGU -> "అనన్య ఈరోజు 11.5 కిలోలు. అన్నం, పప్పు తిన్నది. రంగు రంగుల బొమ్మలను చక్కగా పేర్చింది."
-                    Language.HINDI -> "अनन्या 3 साल की है। आज उसका वजन 11.5 किलो है। उसने दाल चावल खाया और खिलौने क्रम से जमाए।"
-                    Language.ENGLISH -> "Ananya is 3 years old. Weight is 11.5 kg. Ate rice and dal. Stacked colourful blocks independently."
-                }
-
-                // Scenario 2: Meena (2y)
-                val meenaText = when (speechLanguage) {
-                    Language.TELUGU -> "మీనా ఈరోజు 9.8 కిలోలు. అరటిపండు తిన్నది. స్నేహితులతో కలిసి నవ్వుతూ ఆడుకుంది."
-                    Language.HINDI -> "మీనా का वजन 9.8 किलो है। उसने केला खाया और दोस्तों के साथ मिलकर खुशी से खेली।"
-                    Language.ENGLISH -> "Meena is 2 years old. Weight is 9.8 kg. Ate a banana and shared toys happily with friends."
-                }
-
-                // Scenario 3: Ravi (4y)
-                val raviText = when (speechLanguage) {
-                    Language.TELUGU -> "రవికి నాలుగు సంవత్సరాలు. ఈరోజు అతని బరువు 12.8 కిలోలు. అన్నం, పప్పు తిన్నాడు. రంగులను బాగా గుర్తించాడు, రెండు సూచనలు వరుసగా పాటించడానికి కొంచెం సహాయం కావాలి."
-                    Language.HINDI -> "रवि चार साल का है। आज उसका वजन 12.8 किलो है। उसने दाल चावल खाया। रंगों को पहचाना, दो निर्देशों में मदद चाहिए।"
-                    Language.ENGLISH -> "Ravi is 4 years old. Weight today is 12.8 kg. Ate rice and dal. Identified colours well, needs guidance following two instructions."
-                }
-
-                ScenarioItem(
-                    childName = "Ananya (3y)",
-                    text = ananyaText,
-                    onClick = {
-                        manualObservationText = ananyaText
-                        val childObj = state.children.find { it.id == "child_ananya" }
-                        if (childObj != null) viewModel.selectChild(childObj)
-                        viewModel.processVoiceUtterance(ananyaText, speechLanguage.code, childObj)
-                    }
-                )
-
-                Spacer(modifier = Modifier.height(8.dp))
-
-                ScenarioItem(
-                    childName = "Meena (2y)",
-                    text = meenaText,
-                    onClick = {
-                        manualObservationText = meenaText
-                        val childObj = state.children.find { it.id == "child_meena" }
-                        if (childObj != null) viewModel.selectChild(childObj)
-                        viewModel.processVoiceUtterance(meenaText, speechLanguage.code, childObj)
-                    }
-                )
-
-                Spacer(modifier = Modifier.height(8.dp))
-
-                ScenarioItem(
-                    childName = "Ravi (4y)",
-                    text = raviText,
-                    onClick = {
-                        manualObservationText = raviText
-                        val childObj = state.children.find { it.id == "child_ravi" }
-                        if (childObj != null) viewModel.selectChild(childObj)
-                        viewModel.processVoiceUtterance(raviText, speechLanguage.code, childObj)
-                    }
-                )
-            }
-        }
 
         // PRE-SAVE STRUCTURED CONFIRMATION CARD WITH EXPLICIT DATE
         if (state.structuredDraft != null) {
@@ -768,20 +687,28 @@ fun ObserveScreen(
                                 .background(Color(0xFFE8F8F5))
                                 .padding(horizontal = 8.dp, vertical = 3.dp)
                         ) {
-                            Text("Ready to Save", fontSize = 10.sp, color = Color(0xFF117A65), fontWeight = FontWeight.Bold)
+                            Text(if (draft.engineKind == "cloud") "Cloud" else "Offline", fontSize = 10.sp, color = Color(0xFF117A65), fontWeight = FontWeight.Bold)
                         }
                     }
 
                     Spacer(modifier = Modifier.height(12.dp))
 
-                    Text(text = "• Child: ${draft.childName} (${draft.ageYears} yrs)", fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                    Text(text = "• Child: ${draft.childName} (${draft.ageMonths} months)", fontWeight = FontWeight.Bold, fontSize = 14.sp)
                     Text(
                         text = "• Observation Date: 📅 $currentSelectedDateString",
                         fontWeight = FontWeight.SemiBold,
                         fontSize = 13.sp,
                         color = Color(0xFFD49A0E)
                     )
-                    Text(text = "• Weight: ${draft.weightKg?.let { "$it kg" } ?: "Not specified in observation"}", fontSize = 13.sp)
+                    Text(text = "• Weight: ${draft.weightKg?.let { "$it kg" } ?: "Not said in the note"}", fontSize = 13.sp)
+                    Text(text = "• Height: ${draft.heightCm?.let { "$it cm" } ?: "Not said in the note"}", fontSize = 13.sp)
+                    if (draft.weightKg != null && draft.sex.isNotBlank()) {
+                        val a = com.balamitra.domain.growth.WhoLms.assess(draft.ageMonths.toDouble(), draft.sex, draft.weightKg, draft.heightCm)
+                        Text(
+                            text = "• WHO weight-for-age: ${a.waz?.let { String.format(java.util.Locale.US, "%.2f SD", it) } ?: "-"} (${com.balamitra.domain.growth.WhoLms.bandLabel(a.wfaBand)})",
+                            fontSize = 13.sp
+                        )
+                    }
                     Text(
                         text = "• Food Observed: ${if (draft.foodsObserved.isNotEmpty()) draft.foodsObserved.joinToString(", ") else "No meal items noted"}",
                         fontSize = 13.sp
@@ -798,10 +725,11 @@ fun ObserveScreen(
 
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "⚡ ఆఫ్‌లైన్ రికార్డింగ్ • 100% పరికరంలోనే • 0 KB డేటా (100% On-Device)",
+                        text = "Made by: ${draft.engineLabel}" + (state.benchmarkMetrics?.let { " · ${it.engineLatencyMs} ms" } ?: "") + "
+Check every field before saving. Nothing is saved until you tap Save.",
                         fontSize = 11.sp,
                         fontWeight = FontWeight.SemiBold,
-                        color = Color(0xFF1E824C)
+                        color = if (draft.engineKind == "cloud") Color(0xFF1F618D) else Color(0xFF7E5109)
                     )
 
                     Spacer(modifier = Modifier.height(14.dp))
@@ -839,142 +767,35 @@ fun ObserveScreen(
         }
     }
 
-    // ANGANWADI DIGITAL SAHAYIKA INFO DIALOG (LOCALIZED ACROSS TELUGU, HINDI, ENGLISH)
+    // HOW IT WORKS: every line below matches what the code does.
     if (showLlmArchitectureDialog) {
-        val lang = state.currentLanguage
-        val title = when (lang) {
-            Language.TELUGU -> "అంగన్‌వాడీ డిజిటల్ సహాయకురాలు"
-            Language.HINDI -> "आंगनवाड़ी डिजिटल सहायिका"
-            Language.ENGLISH -> "Anganwadi Digital Sahayika"
-        }
-        val subHeading = when (lang) {
-            Language.TELUGU -> "డిజిటల్ సహాయకురాలు ఎలా పనిచేస్తుంది? (Digital Sahayika)"
-            Language.HINDI -> "डिजिटल सहायिका कैसे काम करती है? (Digital Sahayika)"
-            Language.ENGLISH -> "How Digital Sahayika Works (Edge AI Assistant)"
-        }
-        val bullet1 = when (lang) {
-            Language.TELUGU -> "• 100% ఆఫ్‌లైన్ రికార్డింగ్ — ఇంటర్నెట్ లేదా మొబైల్ డేటా అవసరం లేదు."
-            Language.HINDI -> "• 100% ऑफलाइन रिकॉर्डिंग — इंटरनेट या मोबाइल डेटा की आवश्यकता नहीं है।"
-            Language.ENGLISH -> "• 100% Offline Processing — Zero internet or mobile data required."
-        }
-        val bullet2 = when (lang) {
-            Language.TELUGU -> "• పిల్లల సమాచారం మీ ఫోన్‌లోనే సురక్షితంగా నిల్వ ఉంటుంది."
-            Language.HINDI -> "• बच्चों की जानकारी आपके फोन में सुरक्षित रूप से संग्रहीत रहती है।"
-            Language.ENGLISH -> "• Complete Privacy — Child growth records stay securely on your phone."
-        }
-        val bullet3 = when (lang) {
-            Language.TELUGU -> "• మీరు మాట్లాడిన మాటల నుండి పేరు, వయస్సు, బరువు, ఆహార వివరాలు స్వయంగా గుర్తించబడతాయి."
-            Language.HINDI -> "• आपकी बोली से नाम, उम्र, वजन और पोषण विवरण अपने आप पहचाने जाते हैं।"
-            Language.ENGLISH -> "• Automatic voice parsing converts spoken notes into structured records."
-        }
-        val flowTitle = when (lang) {
-            Language.TELUGU -> "మాటల నుండి వివరాలు ఎలా గ్రహించబడతాయి:"
-            Language.HINDI -> "आवाज से विवरण कैसे निकाला जाता है:"
-            Language.ENGLISH -> "On-Device Voice Entity Extraction:"
-        }
-        val perfTitle = when (lang) {
-            Language.TELUGU -> "కేంద్రం గోప్యత & పనితీరు వివరాలు:"
-            Language.HINDI -> "गोपनीयता और ऑन-डिवाइस प्रदर्शन:"
-            Language.ENGLISH -> "Center Privacy & Edge Performance:"
-        }
-        val speedText = when (lang) {
-            Language.TELUGU -> "• ప్రాసెసింగ్ వేగం: తక్షణమే ఆఫ్‌లైన్‌లో లెక్కింపు ✓"
-            Language.HINDI -> "• प्रोसेसिंग गति: तुरंत ऑफ़लाइन गणना ✓"
-            Language.ENGLISH -> "• Processing Speed: Instant on-device execution ✓"
-        }
-        val dataCostText = when (lang) {
-            Language.TELUGU -> "• నెట్‌వర్క్ డేటా ఖర్చు: 0.00 KB (పూర్తిగా ఉచితం)"
-            Language.HINDI -> "• नेटवर्क डेटा खपत: 0.00 KB (पूरी तरह निःशुल्क)"
-            Language.ENGLISH -> "• Mobile Data Consumed: 0.00 KB (Zero cloud leakage)"
-        }
-        val privacyText = when (lang) {
-            Language.TELUGU -> "• ప్రైవసీ: ఏ డేటా బయటకు పంపబడదు (100% పరికరంలోనే)"
-            Language.HINDI -> "• गोपनीयता: कोई भी डेटा बाहर नहीं भेजा जाता (100% ऑन-डिवाइस)"
-            Language.ENGLISH -> "• Privacy Isolation: 100% Local On-Device Edge"
-        }
-        val closeBtnText = when (lang) {
-            Language.TELUGU -> "సరే, అర్థమైంది (Close)"
-            Language.HINDI -> "ठीक है, समझ आ गया (Close)"
-            Language.ENGLISH -> "Understood (Close)"
-        }
-
         AlertDialog(
             onDismissRequest = { showLlmArchitectureDialog = false },
             title = {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Default.Psychology, contentDescription = null, tint = DeepBlack)
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text(title, fontWeight = FontWeight.Bold, fontSize = 16.sp, color = DeepBlack)
+                    Text("How a note becomes a record", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = DeepBlack)
                 }
             },
             text = {
                 Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
-                    Text(
-                        text = subHeading,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 13.sp,
-                        color = Color(0xFFD49A0E)
-                    )
-                    Spacer(modifier = Modifier.height(6.dp))
-                    Text(bullet1, fontSize = 11.5.sp)
-                    Text(bullet2, fontSize = 11.5.sp)
-                    Text(bullet3, fontSize = 11.5.sp)
-                    Spacer(modifier = Modifier.height(10.dp))
-
-                    Text(flowTitle, fontWeight = FontWeight.SemiBold, fontSize = 12.sp)
-                    Card(
-                        colors = CardDefaults.cardColors(containerColor = Color(0xFF1E293B)),
-                        shape = RoundedCornerShape(8.dp)
-                    ) {
-                        val utterance = state.structuredDraft?.rawUtterance ?: when (lang) {
-                            Language.TELUGU -> "రాజు ఈరోజు 14.5 కిలోలు, అన్నం పప్పు మరియు గుడ్డు తిన్నాడు..."
-                            Language.HINDI -> "राजू आज 14.5 किलो का है, दाल चावल और अंडा खाया..."
-                            Language.ENGLISH -> "Raju weighs 14.5 kg today, ate rice, dal and boiled egg..."
-                        }
-                        val childName = state.structuredDraft?.childName ?: when (lang) {
-                            Language.TELUGU -> "రాజు (Raju)"
-                            Language.HINDI -> "राजू (Raju)"
-                            Language.ENGLISH -> "Raju"
-                        }
-                        val spokenLabel = when (lang) {
-                            Language.TELUGU -> "[కార్యకర్త చెప్పిన మాటలు]:"
-                            Language.HINDI -> "[कार्यकर्ता की बोली]:"
-                            Language.ENGLISH -> "[Worker's Spoken Note]:"
-                        }
-                        val parsedLabel = when (lang) {
-                            Language.TELUGU -> "[సహాయకురాలు గుర్తించిన వివరాలు]:"
-                            Language.HINDI -> "[पहचाने गए विवरण]:"
-                            Language.ENGLISH -> "[Extracted Entities]:"
-                        }
-                        Text(
-                            text = """$spokenLabel
-"$utterance"
-
-$parsedLabel
-• Name: $childName
-• Age: ${state.structuredDraft?.ageYears ?: 4} yrs
-• Weight: ${state.structuredDraft?.weightKg ?: 14.5} kg
-• Diet: Rice, Dal, Boiled Egg
-• Status: Verified On-Device ✓""",
-                            fontFamily = FontFamily.SansSerif,
-                            fontSize = 11.sp,
-                            color = Color(0xFF38BDF8),
-                            modifier = Modifier.padding(10.dp)
-                        )
+                    listOf(
+                        "1. Speech to text: Android's built-in speech recogniser (it may use Google's service when online).",
+                        "2. On this phone, names of this child, other children and parents are replaced with <CHILD> / <PERSON>, and phone or ID numbers are removed.",
+                        "3. Online: the masked text, a random id, age in months and sex go to a cloud LLM on Amazon Bedrock (Sydney region). Nothing is stored there.",
+                        "4. Offline (or forced offline): a keyword rule-based fallback, no AI. The record says which one made it.",
+                        "5. WHO 2006 z-scores are computed on the phone from the weight and height.",
+                        "6. You check and edit, then save. Records stay in the encrypted database on this phone.",
+                        "Now: " + if (state.isOfflineProofActive) "offline fallback" else "cloud allowed"
+                    ).forEach {
+                        Text(it, fontSize = 12.sp)
+                        Spacer(modifier = Modifier.height(6.dp))
                     }
-
-                    Spacer(modifier = Modifier.height(10.dp))
-
-                    Text(perfTitle, fontWeight = FontWeight.SemiBold, fontSize = 12.sp)
-                    Text(speedText, fontSize = 11.sp)
-                    Text(dataCostText, fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color(0xFF27AE60))
-                    Text(privacyText, fontSize = 11.sp, color = Color(0xFF27AE60))
                 }
             },
             confirmButton = {
-                Button(onClick = { showLlmArchitectureDialog = false }) {
-                    Text(closeBtnText)
-                }
+                Button(onClick = { showLlmArchitectureDialog = false }) { Text("Close") }
             }
         )
     }

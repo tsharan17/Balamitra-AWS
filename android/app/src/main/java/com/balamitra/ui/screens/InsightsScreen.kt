@@ -50,6 +50,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.balamitra.ui.components.formatBytes
 import com.balamitra.core.localization.LocalAppStrings
 import com.balamitra.ui.state.BalamitraUiState
 import com.balamitra.ui.state.BalamitraViewModel
@@ -114,7 +115,7 @@ fun InsightsScreen(
                     Spacer(modifier = Modifier.height(8.dp))
 
                     Text(
-                        text = "Worker: ${worker.name} • ASHA: ${worker.ashaWorkerName}",
+                        text = "Worker: ${worker.name}",
                         style = MaterialTheme.typography.bodyMedium,
                         fontSize = 12.sp,
                         color = Color(0xFF2C3E50)
@@ -132,7 +133,7 @@ fun InsightsScreen(
                         )
                         Spacer(modifier = Modifier.width(4.dp))
                         Text(
-                            text = "Geotag: ${worker.latitude}° N, ${worker.longitude}° E • ${worker.sector}, ${worker.district}",
+                            text = "${worker.sector}, ${worker.district}",
                             style = MaterialTheme.typography.bodyMedium,
                             fontSize = 11.sp,
                             color = Color(0xFF16A085),
@@ -143,7 +144,7 @@ fun InsightsScreen(
             }
         }
 
-        // Edge Data Usage & Cloud Sync Card (Feature Request)
+        // Measured data usage and last sync result
         item {
             Card(
                 colors = CardDefaults.cardColors(containerColor = Color(0xFFF0FDF4)),
@@ -174,7 +175,7 @@ fun InsightsScreen(
                         Spacer(modifier = Modifier.width(10.dp))
                         Column {
                             Text(
-                                text = "Mobile Data Usage: 0.00 KB",
+                                text = "Data used today: ${formatBytes(state.dataUsedTodayBytes)} · ${state.cloudCallsToday} cloud calls",
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 12.5.sp,
                                 color = Color(0xFF14532D),
@@ -182,7 +183,7 @@ fun InsightsScreen(
                                 overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                             )
                             Text(
-                                text = "100% On-Device AI • Saved ~44.9 MB",
+                                text = state.syncMessage,
                                 fontSize = 10.5.sp,
                                 color = Color(0xFF166534),
                                 maxLines = 1,
@@ -310,7 +311,7 @@ fun InsightsScreen(
                     Spacer(modifier = Modifier.height(4.dp))
 
                     Text(
-                        text = "Bachupally AWC 1 • Today: $currentDayLocalized",
+                        text = "${state.currentWorker.centerName} • Today: $currentDayLocalized",
                         fontSize = 11.sp,
                         color = Color(0xFF7F8C8D)
                     )
@@ -478,7 +479,7 @@ fun InsightsScreen(
             }
         }
 
-        // OFFICIAL POSHAN TRACKER GOVERNMENT EXPORT CARD
+        // DE-IDENTIFIED MONTHLY GROWTH SUMMARY
         item {
             Card(
                 colors = CardDefaults.cardColors(containerColor = Color(0xFFF0FDF4)),
@@ -502,13 +503,13 @@ fun InsightsScreen(
                             Spacer(modifier = Modifier.width(8.dp))
                             Column {
                                 Text(
-                                    text = "Official Poshan Tracker Export",
+                                    text = "Monthly growth summary",
                                     style = MaterialTheme.typography.titleMedium,
                                     fontWeight = FontWeight.Bold,
                                     color = Color(0xFF0E6251)
                                 )
                                 Text(
-                                    text = "MoWCD / ICDS National Registry Mode",
+                                    text = "De-identified: pseudonymous ids only",
                                     fontSize = 11.sp,
                                     color = Color(0xFF166534)
                                 )
@@ -522,7 +523,7 @@ fun InsightsScreen(
                                 .padding(horizontal = 8.dp, vertical = 4.dp)
                         ) {
                             Text(
-                                text = "15/15 Ready",
+                                text = "${state.children.size} children",
                                 fontSize = 10.5.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = Color(0xFF166534)
@@ -533,7 +534,7 @@ fun InsightsScreen(
                     Spacer(modifier = Modifier.height(10.dp))
 
                     Text(
-                        text = "Calibrated WHO growth classifications, biometric Z-scores, and meal distribution logs formatted for seamless upload to the national Poshan Tracker portal.",
+                        text = "WHO 2006 z-scores (weight-for-age, height-for-age, weight-for-height) computed on this phone for every child. No names, parent details or Aadhaar. Not an official Poshan Tracker format.",
                         fontSize = 11.5.sp,
                         lineHeight = 16.sp,
                         color = Color(0xFF1F2937)
@@ -556,12 +557,12 @@ fun InsightsScreen(
                         ) {
                             Icon(Icons.Default.Visibility, contentDescription = null, modifier = Modifier.size(14.dp))
                             Spacer(modifier = Modifier.width(4.dp))
-                            Text("View Sample CSV", fontSize = 11.5.sp, fontWeight = FontWeight.Bold)
+                            Text("View CSV", fontSize = 11.5.sp, fontWeight = FontWeight.Bold)
                         }
 
                         OutlinedButton(
                             onClick = {
-                                viewModel.copyPoshanCsvToClipboard(context, com.balamitra.data.model.PoshanTrackerRepository.generateCsvString())
+                                viewModel.copyPoshanCsvToClipboard(context, state.exportCsv)
                             },
                             shape = RoundedCornerShape(8.dp),
                             colors = ButtonDefaults.outlinedButtonColors(contentColor = Color(0xFF0E6251)),

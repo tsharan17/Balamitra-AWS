@@ -39,7 +39,6 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.balamitra.data.model.PoshanTrackerRepository
 import com.balamitra.ui.state.BalamitraViewModel
 import com.balamitra.ui.theme.DeepBlack
 
@@ -50,7 +49,7 @@ fun PoshanTrackerDialog(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
-    val csvData = PoshanTrackerRepository.generateCsvString()
+    val csvData = viewModel.uiState.value.exportCsv
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -73,13 +72,13 @@ fun PoshanTrackerDialog(
                 Spacer(modifier = Modifier.width(10.dp))
                 Column {
                     Text(
-                        text = "Official Poshan Tracker Export",
+                        text = "Monthly growth summary (de-identified)",
                         fontWeight = FontWeight.Bold,
                         fontSize = 15.sp,
                         color = DeepBlack
                     )
                     Text(
-                        text = "MoWCD / ICDS National Registry CSV",
+                        text = "No names, no parent details, no Aadhaar",
                         fontSize = 11.sp,
                         color = Color(0xFF566573)
                     )
@@ -107,7 +106,7 @@ fun PoshanTrackerDialog(
                         )
                         Spacer(modifier = Modifier.width(5.dp))
                         Text(
-                            text = "15/15 Records Verified",
+                            text = "${csvData.trim().lines().size - 1} children",
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
                             color = Color(0xFF196F3D)
@@ -115,7 +114,7 @@ fun PoshanTrackerDialog(
                     }
 
                     Text(
-                        text = "ICDS Standard V2.4",
+                        text = "WHO 2006 z-scores",
                         fontSize = 10.5.sp,
                         fontWeight = FontWeight.Medium,
                         color = Color(0xFF566573)
@@ -148,7 +147,7 @@ fun PoshanTrackerDialog(
                 Spacer(modifier = Modifier.height(12.dp))
 
                 Text(
-                    text = "Zero double data entry: Exports directly to official government web portal without internet dependencies.",
+                    text = "Pseudonymous ids only. This is not an official Poshan Tracker or MoWCD format and is not uploaded anywhere; the worker decides where to paste it.",
                     fontSize = 10.5.sp,
                     color = Color(0xFF566573)
                 )

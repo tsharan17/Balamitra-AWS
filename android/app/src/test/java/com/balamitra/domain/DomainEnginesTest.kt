@@ -1,6 +1,6 @@
 package com.balamitra.domain
 
-import com.balamitra.ai.OnDeviceIndicNluEngine
+import com.balamitra.ai.OfflineRuleBasedParser
 import com.balamitra.core.model.ActivityOutcome
 import com.balamitra.core.model.DevelopmentDomain
 import com.balamitra.core.model.GrowthStatus
@@ -35,6 +35,7 @@ class DomainEnginesTest {
         preferredLanguage = "te",
         baselineNotes = "Learning sequential instruction games."
     )
+    private val test_ravi_months = 48
 
     @Test
     fun testGrowthEngineNeutralTrajectory() {
@@ -97,9 +98,12 @@ class DomainEnginesTest {
         )
 
         val patternResult = ConnectTheDotsEngine.connectDots(testChild, devs, attempts)
-        assertTrue(patternResult.patternIdentified.contains("two-step instructions", ignoreCase = true))
-        assertTrue(patternResult.patternIdentified.contains("physical objects", ignoreCase = true))
-        assertTrue(patternResult.historicalEvidence.size >= 2)
+        // Offline rules only quote what was really recorded; nothing is invented.
+        assertTrue(patternResult.historicalEvidence.any { it.contains("Needed verbal help with two-step instruction") })
+        assertTrue(patternResult.historicalEvidence.any { it.contains("Hesitated when given two sequential instructions") })
+        assertEquals(DevelopmentDomain.LANGUAGE_COGNITIVE, patternResult.domain)
+        assertTrue(patternResult.patternIdentified.startsWith("2 of the last 2"))
+        assertTrue(patternResult.engineLabel.startsWith("Offline rules"))
     }
 
     @Test
@@ -131,31 +135,30 @@ class DomainEnginesTest {
     }
 
     @Test
-    fun testOnDeviceIndicNluEngineMultilingualExtraction() = runBlocking {
-        val nlu = OnDeviceIndicNluEngine()
+    fun testOfflineParserUsesSelectedChildAndOnlySpokenValues() = runBlocking {
+        val parser = OfflineRuleBasedParser()
 
-        // Test Telugu
-        val teUtterance = "రవికి నాలుగు సంవత్సరాలు. ఈరోజు అతని బరువు 12.8 కిలోలు. అన్నం, పప్పు తిన్నాడు. రంగులను బాగా గుర్తించాడు, కానీ రెండు సూచనలు వరుసగా పాటించడానికి కొంచెం సహాయం కావాలి."
-        val (teDraft, teMetrics) = nlu.extractStructuredObservation(teUtterance, "te")
-        assertEquals("Ravi", teDraft.childName)
-        assertEquals(4, teDraft.ageYears)
+        val teUtterance = "రవికి ఈరోజు బరువు 12.8 కిలోలు. అన్నం, పప్పు తిన్నాడు. రంగులను బాగా గుర్తించాడు."
+        val (teDraft, teMetrics) = parser.extractStructuredObservation(teUtterance, "te", testChild)
+        assertEquals("Ravi", teDraft.childName)          // the selected child, not guessed from text
+        assertEquals(test_ravi_months, teDraft.ageMonths)
         assertEquals(12.8, teDraft.weightKg!!, 0.01)
-        assertTrue(teDraft.foodsObserved.contains("Rice") || teDraft.foodsObserved.contains("Dal"))
-        assertTrue(teMetrics.structuredJsonValid)
+        assertEquals(null, teDraft.heightCm)              // height was not spoken, so none is invented
+        assertTrue(teDraft.foodsObserved.contains("Rice") && teDraft.foodsObserved.contains("Dal"))
         assertTrue(teMetrics.isOfflineEngine)
+        assertEquals("offline", teDraft.engineKind)
+        assertTrue(teDraft.engineLabel.contains("rule-based"))
 
-        // Test Hindi
-        val hiUtterance = "रवि चार साल का है। आज उसका वजन 12.8 किलो है। उसने दाल और चावल खाया।"
-        val (hiDraft, _) = nlu.extractStructuredObservation(hiUtterance, "hi")
-        assertEquals("Ravi", hiDraft.childName)
-        assertEquals(4, hiDraft.ageYears)
-        assertEquals(12.8, hiDraft.weightKg!!, 0.01)
+        val hiDraft = parser.extractStructuredObservation("आज उसका वजन 11.8 किलो है। उसने दाल और चावल खाया।", "hi", testChild).first
+        assertEquals(11.8, hiDraft.weightKg!!, 0.01)
 
-        // Test English
-        val enUtterance = "Ravi is four years old. His weight today is 12.8 kilos. He ate rice and dal."
-        val (enDraft, _) = nlu.extractStructuredObservation(enUtterance, "en")
-        assertEquals("Ravi", enDraft.childName)
-        assertEquals(12.8, enDraft.weightKg!!, 0.01)
+        val enDraft = parser.extractStructuredObservation("Weight 13.1 kg, height 96 cm. Ate banana.", "en", testChild).first
+        assertEquals(96.0, enDraft.heightCm!!, 0.01)
+
+        // Without a selected child the parser does not make one up.
+        val none = parser.extractStructuredObservation("Ravi ate rice", "en", null).first
+        assertEquals("", none.childName)
+        assertEquals(null, none.childId)
     }
 
     @Test
@@ -186,18 +189,11 @@ class DomainEnginesTest {
     }
 
     @Test
-    fun testWorkerSessionDefaults() {
+    fun testDemoWorkerIsSyntheticAndCarriesNoContactDetails() {
         val worker = com.balamitra.data.model.DefaultWorkerSession.defaultWorker
-        assertEquals("AWW-TG-HYD-108", worker.workerId)
-        assertEquals("AWC-TG-HYD-BCH-042", worker.centerCode)
-        assertEquals("Bachupally Anganwadi Kendram", worker.centerName)
-        assertEquals("Medchal-Malkajgiri (Hyderabad)", worker.district)
-        assertEquals(17.5385, worker.latitude, 0.001)
-        assertEquals(78.3610, worker.longitude, 0.001)
+        assertEquals("AWC-SHB-01", worker.centerCode)   // matches the synthetic dashboard data
+        assertTrue(worker.name.contains("Demo"))
+        assertEquals("", worker.phoneNumber)
 
-        val status = com.balamitra.data.model.DefaultWorkerSession.defaultDailyStatus
-        assertTrue(status.isOpenToday)
-        assertTrue(status.hotCookedMealDistributed)
-        assertEquals(18, status.morningAttendanceCount)
     }
 }

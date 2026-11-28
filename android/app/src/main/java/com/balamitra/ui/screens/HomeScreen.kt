@@ -107,14 +107,14 @@ fun HomeScreen(
                         Spacer(modifier = Modifier.width(10.dp))
                         Column {
                             Text(
-                                text = "Evaluator Tour Mode",
+                                text = "About this demo",
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = Color.White,
                                 fontSize = 14.sp
                             )
                             Text(
-                                text = "1-Tap Guided Walkthrough of All Capabilities",
+                                text = "What is real, what is synthetic, what goes to the cloud",
                                 fontSize = 11.sp,
                                 color = Color(0xFF94A3B8)
                             )
@@ -130,7 +130,7 @@ fun HomeScreen(
                         shape = RoundedCornerShape(8.dp),
                         contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp)
                     ) {
-                        Text("Start Tour", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                        Text("Open", fontSize = 11.sp, fontWeight = FontWeight.Bold)
                     }
                 }
             }
@@ -191,9 +191,9 @@ fun HomeScreen(
             val currentDayLocalized = com.balamitra.core.localization.getDayOfWeekLocalized(dayOfWeek, state.currentLanguage)
             val formattedDate = java.text.SimpleDateFormat("dd MMM yyyy", java.util.Locale.getDefault()).format(calendar.time)
 
-            val totalEnrolled = if (state.children.isNotEmpty()) state.children.size else 15
-            val presentCount = if (state.attendanceMap.isNotEmpty()) state.attendanceMap.values.count { it } else 13
-            val attendancePercent = if (totalEnrolled > 0) (presentCount * 100) / totalEnrolled else 87
+            val totalEnrolled = state.children.size
+            val presentCount = state.children.count { state.attendanceMap[it.id] ?: false }
+            val attendancePercent = if (totalEnrolled > 0) (presentCount * 100) / totalEnrolled else 0
 
             Card(
                 colors = CardDefaults.cardColors(containerColor = Color(0xFFE8F8F5)),
@@ -283,7 +283,7 @@ fun HomeScreen(
                     Spacer(modifier = Modifier.height(8.dp))
 
                     LinearProgressIndicator(
-                        progress = { presentCount.toFloat() / totalEnrolled.toFloat() },
+                        progress = { if (totalEnrolled > 0) presentCount.toFloat() / totalEnrolled.toFloat() else 0f },
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(6.dp)
@@ -292,13 +292,14 @@ fun HomeScreen(
                         trackColor = Color(0xFFD4EFDF),
                     )
 
-                    Spacer(modifier = Modifier.height(6.dp))
-
-                    Text(
-                        text = "${s.mealMenuLabel}: ${status.mealMenu}",
-                        fontSize = 10.5.sp,
-                        color = Color(0xFF117A65)
-                    )
+                    if (status.mealMenu.isNotBlank()) {
+                        Spacer(modifier = Modifier.height(6.dp))
+                        Text(
+                            text = "${s.mealMenuLabel}: ${status.mealMenu}",
+                            fontSize = 10.5.sp,
+                            color = Color(0xFF117A65)
+                        )
+                    }
                 }
             }
         }
@@ -320,156 +321,25 @@ fun HomeScreen(
             }
         }
 
-        // Hero Card: Ravi's Personalized Priority Activity
-        item {
-            val ravi = state.children.find { it.name == "Raju" } ?: state.children.firstOrNull()
-            Card(
-                colors = CardDefaults.cardColors(containerColor = Color.White),
-                shape = RoundedCornerShape(16.dp),
-                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable {
-                        ravi?.let {
-                            viewModel.selectChild(it)
-                            viewModel.setActiveTab(AppTab.CHILDREN)
-                        }
-                    }
-            ) {
-                Column(modifier = Modifier.padding(16.dp)) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier.weight(1f)
-                        ) {
-                            Box(
-                                modifier = Modifier
-                                    .size(42.dp)
-                                    .clip(CircleShape)
-                                    .background(MaterialTheme.colorScheme.primaryContainer),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text(
-                                    text = "${(ravi?.name ?: "R").take(1)}",
-                                    fontWeight = FontWeight.Bold,
-                                    fontSize = 20.sp,
-                                    color = MaterialTheme.colorScheme.onPrimaryContainer
-                                )
-                            }
-                            Spacer(modifier = Modifier.width(12.dp))
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    text = "${ravi?.name ?: "Raju"} (${ravi?.ageYears ?: 4} yrs)",
-                                    style = MaterialTheme.typography.titleMedium,
-                                    fontWeight = FontWeight.Bold,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
-                                )
-                                Text(
-                                    text = "${s.fatherName}: ${ravi?.fatherName ?: "Sri K. Venkata Rao"}",
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    fontSize = 11.sp,
-                                    color = Color(0xFF566573),
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
-                                )
-                            }
-                        }
-
-                        Spacer(modifier = Modifier.width(8.dp))
-
-                        Button(
-                            onClick = {
-                                ravi?.let {
-                                    viewModel.selectChild(it)
-                                    viewModel.setActiveTab(AppTab.CHILDREN)
-                                }
-                            },
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = MaterialTheme.colorScheme.primary,
-                                contentColor = MaterialTheme.colorScheme.onPrimary
-                            ),
-                            shape = RoundedCornerShape(8.dp),
-                            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
-                        ) {
-                            Text(
-                                text = s.btnOpenStory,
-                                fontSize = 11.sp,
-                                fontWeight = FontWeight.Bold,
-                                maxLines = 1,
-                                softWrap = false
-                            )
-                        }
-                    }
-
-                    Spacer(modifier = Modifier.height(12.dp))
-
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(RoundedCornerShape(10.dp))
-                            .background(MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f))
-                            .padding(12.dp)
-                    ) {
-                        Column {
-                            Text(
-                                text = s.priorityAction,
-                                style = MaterialTheme.typography.labelLarge,
-                                fontSize = 11.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onPrimaryContainer
-                            )
-                            Spacer(modifier = Modifier.height(4.dp))
-                            Text(
-                                text = s.homeRaviPriorityAction,
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurface,
-                                lineHeight = 19.sp
-                            )
-                        }
-                    }
-                }
+        // Today's priorities: computed from this phone's records (WHO growth flags first,
+        // then children not observed for the longest time). No canned actions.
+        if (state.todayPriorities.isEmpty()) {
+            item {
+                Text("No children on the roster yet.", fontSize = 12.sp, color = Color(0xFF7F8C8D))
             }
         }
-
-        // Action Card 2: Ananya
-        item {
-            val ananya = state.children.find { it.name == "Lakshmi" } ?: state.children.getOrNull(1)
+        items(state.todayPriorities.size) { i ->
+            val p = state.todayPriorities[i]
             TodayActionCard(
-                childName = "${ananya?.name ?: "Lakshmi"} (${ananya?.ageYears ?: 3} yrs)",
-                guardianInfo = "${s.motherName}: ${ananya?.motherName ?: "Smt. Sunita Sharma"}",
-                category = s.homeAnanyaCategory,
-                actionPrompt = s.homeAnanyaAction,
-                badgeColor = Color(0xFFE67E22),
-                icon = Icons.Default.Restaurant,
+                childName = "${p.child.name} (${p.child.ageMonths} months)",
+                guardianInfo = if (p.needsReview) "WHO growth standard" else "Observation gap",
+                category = if (p.needsReview) "Growth" else "Observe",
+                actionPrompt = p.reason,
+                badgeColor = if (p.needsReview) Color(0xFFD03B3B) else Color(0xFF2980B9),
+                icon = if (p.needsReview) Icons.Default.Restaurant else Icons.Default.SportsEsports,
                 onClick = {
-                    ananya?.let {
-                        viewModel.selectChild(it)
-                        viewModel.setActiveTab(AppTab.CHILDREN)
-                    }
-                }
-            )
-        }
-
-        // Action Card 3: Meena
-        item {
-            val meena = state.children.find { it.name == "Chitti" } ?: state.children.getOrNull(2)
-            TodayActionCard(
-                childName = "${meena?.name ?: "Chitti"} (${meena?.ageYears ?: 2} yrs)",
-                guardianInfo = "${s.fatherName}: ${meena?.fatherName ?: "Sri M. Srinivasulu"}",
-                category = s.homeMeenaCategory,
-                actionPrompt = s.homeMeenaAction,
-                badgeColor = Color(0xFF2980B9),
-                icon = Icons.Default.SportsEsports,
-                onClick = {
-                    meena?.let {
-                        viewModel.selectChild(it)
-                        viewModel.setActiveTab(AppTab.CHILDREN)
-                    }
+                    viewModel.selectChild(p.child)
+                    viewModel.setActiveTab(AppTab.CHILDREN)
                 }
             )
         }

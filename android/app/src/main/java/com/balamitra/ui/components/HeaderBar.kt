@@ -390,7 +390,7 @@ fun HeaderBar(
                             )
                         }
 
-                        // Data Usage Monitor Pill (Feature Request: 0.00 KB)
+                        // Data used today (measured by the API client)
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
                             modifier = Modifier
@@ -408,7 +408,7 @@ fun HeaderBar(
                             )
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(
-                                text = "Data: 0.00 KB",
+                                text = "Data: ${formatBytes(state.dataUsedTodayBytes)}",
                                 color = DeepBlack,
                                 fontSize = 9.5.sp,
                                 fontWeight = FontWeight.Bold

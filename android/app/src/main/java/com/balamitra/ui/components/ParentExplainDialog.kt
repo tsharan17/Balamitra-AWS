@@ -46,12 +46,33 @@ fun ParentExplainDialog(
     childName: String,
     messageText: String,
     homeTip: String,
+    engineLabel: String = "",
     currentLanguage: Language,
     onLanguageSelected: (Language) -> Unit,
     onDismiss: () -> Unit
 ) {
     val s = LocalAppStrings.current
     var isPlayingAudio by remember { mutableStateOf(false) }
+    var ttsNote by remember { mutableStateOf<String?>(null) }
+    val context = androidx.compose.ui.platform.LocalContext.current
+    // Real read-aloud with the phone's own text-to-speech engine.
+    val tts = remember { arrayOfNulls<android.speech.tts.TextToSpeech>(1) }
+    androidx.compose.runtime.DisposableEffect(Unit) {
+        tts[0] = android.speech.tts.TextToSpeech(context) { }
+        onDispose { tts[0]?.stop(); tts[0]?.shutdown() }
+    }
+    fun speak() {
+        val engine = tts[0] ?: return
+        val locale = java.util.Locale(currentLanguage.code, "IN")
+        val ok = engine.setLanguage(locale)
+        if (ok == android.speech.tts.TextToSpeech.LANG_MISSING_DATA || ok == android.speech.tts.TextToSpeech.LANG_NOT_SUPPORTED) {
+            ttsNote = "This phone has no ${currentLanguage.displayName} voice installed."
+            isPlayingAudio = false
+            return
+        }
+        ttsNote = null
+        engine.speak("$messageText. $homeTip", android.speech.tts.TextToSpeech.QUEUE_FLUSH, null, "parent-msg")
+    }
 
     Dialog(onDismissRequest = onDismiss) {
         Surface(
@@ -151,11 +172,20 @@ fun ParentExplainDialog(
                     }
                 }
 
+                if (engineLabel.isNotBlank()) {
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text("Made by: $engineLabel. Read it before sharing.", fontSize = 11.sp, color = Color(0xFF566573))
+                }
+                ttsNote?.let { Text(it, fontSize = 11.sp, color = Color(0xFFB03A2E)) }
+
                 Spacer(modifier = Modifier.height(14.dp))
 
                 // Read aloud button
                 OutlinedButton(
-                    onClick = { isPlayingAudio = !isPlayingAudio },
+                    onClick = {
+                        isPlayingAudio = !isPlayingAudio
+                        if (isPlayingAudio) speak() else tts[0]?.stop()
+                    },
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(10.dp)
                 ) {

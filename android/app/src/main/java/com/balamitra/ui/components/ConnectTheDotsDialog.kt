@@ -171,10 +171,21 @@ fun ConnectTheDotsDialog(
                             color = Color(0xFF0E6251),
                             fontWeight = FontWeight.Medium
                         )
+                        if (result.alternatives.isNotEmpty()) {
+                            Spacer(modifier = Modifier.height(8.dp))
+                            Text("Or change to:", fontWeight = FontWeight.SemiBold, fontSize = 12.sp, color = Color(0xFF117A65))
+                            result.alternatives.forEach { alt ->
+                                Text("• $alt", fontSize = 12.sp, color = Color(0xFF0E6251))
+                            }
+                        }
                     }
                 }
 
-                Spacer(modifier = Modifier.height(18.dp))
+                Spacer(modifier = Modifier.height(10.dp))
+                Text("Made by: ${result.engineLabel}. A suggestion, not a diagnosis: you decide to do it, change it or skip it.",
+                    fontSize = 11.sp, color = Color(0xFF566573))
+
+                Spacer(modifier = Modifier.height(14.dp))
 
                 Button(
                     onClick = onDismiss,

@@ -177,7 +177,7 @@ fun ChildStoryScreen(
                                 color = Color(0xFF1E8449)
                             )
                             Text(
-                                text = "🆔 ${s.enrollmentId}: ${child.enrollmentId} • ${child.villageWard} • ఆధార్: •••• ${child.aadhaarLast4}",
+                                text = "🆔 ${child.pid} (pseudonymous id, the only id sent to the cloud) • ${child.villageWard}",
                                 fontSize = 10.sp,
                                 color = Color(0xFF7F8C8D)
                             )
@@ -473,9 +473,9 @@ fun ChildStoryScreen(
                                 )
                                 Text(
                                     text = when (state.currentLanguage) {
-                                        Language.TELUGU -> "RBSK / DEIC ముందస్తు గుర్తింపు ప్రోటోకాల్"
-                                        Language.HINDI -> "RBSK / DEIC प्रारंभिक पहचान प्रोटोकॉल"
-                                        Language.ENGLISH -> "Official RBSK / DEIC Early Identification"
+                                        Language.TELUGU -> "రిఫరల్ మార్గం: RBSK / DEIC"
+                                        Language.HINDI -> "रेफ़रल मार्ग: RBSK / DEIC"
+                                        Language.ENGLISH -> "Referral pathway: RBSK / DEIC (this app does not screen or diagnose)"
                                     },
                                     fontSize = 10.sp,
                                     color = Color(0xFF2980B9)
