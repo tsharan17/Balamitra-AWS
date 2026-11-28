@@ -1,78 +1,142 @@
-/* Theme taken from the Android app (ui/theme/Theme.kt): Indic yellow + deep black on warm sand. */
+/* Look of the original Balamitra site (public/index.html): Plus Jakarta Sans, gold gradient,
+   bordered cards, centred hero. Recoloured for a light theme. */
 :root {
-  --yellow: #f0b31c;          /* BrandYellowPrimary */
-  --yellow-dark: #d49a0e;     /* BrandYellowDark */
-  --yellow-light: #fff8e7;    /* BrandYellowLight */
-  --yellow-cont: #fdf0cc;     /* BrandYellowContainer */
-  --black: #121212;           /* DeepBlack */
-  --bg: #fbf9f4;              /* WarmSandBackground */
+  --gold: #f5b041;            /* original --primary-gold */
+  --gold-2: #f39c12;          /* original gradient end */
+  --gold-ink: #9a5b00;        /* gold that reads on white (AA) */
+  --gold-soft: rgba(245, 176, 65, 0.14);
+  --bg: #fbfaf7;
   --card: #ffffff;
-  --ink: #1e272e;             /* CharcoalText */
-  --muted: #485460;           /* CharcoalLight */
-  --line: #e8e5df;            /* BorderSubtle */
-  --chip: #f6f3ec;            /* TagBackground */
-  --mono-bg: #f6f3ec;
-  --brand: #f0b31c;
-  --brand-ink: #121212;
-  --link: #7a5200;            /* dark gold: readable on white and sand */
-  --accent: #121212;
-  --ok: #2e7d32;              /* ForestGreen */
+  --card-border: #e7e3da;
+  --ink: #0f172a;
+  --muted: #475569;
+  --line: #e7e3da;
+  --chip: #f5f2ea;
+  --mono-bg: #f5f2ea;
+  --link: #8a5100;
+  --accent: #0f172a;
+  --ok: #2e7d32;
   --warn: #b45309;
-  --blue: #1e6091; --blue-l: #e0f2fe;          /* SoftBlue */
-  --turmeric: #92400e; --turmeric-l: #fef3c7;  /* Turmeric */
+  --blue: #1e6091; --blue-l: #e0f2fe;
+  --turmeric: #92400e; --turmeric-l: #fef3c7;
   --motor: #1e6091;
   --lang: #6d3fa8;
   --social: #b4417a;
   --self: #2e7d32;
-  --radius: 16px;
-  --shadow: 0 1px 2px rgba(18, 18, 18, 0.06), 0 2px 8px rgba(18, 18, 18, 0.05);
-  --field: #fafafa;
-  --serif: "Noto Serif", "Noto Serif Telugu", "Noto Serif Devanagari", Georgia, serif;
+  /* names used by the older component styles below */
+  --yellow: var(--gold);
+  --yellow-dark: #e0961f;
+  --yellow-light: #fff8eb;
+  --yellow-cont: #fdecc8;
+  --black: #0f172a;
+  --radius: 18px;
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 14px rgba(15, 23, 42, 0.04);
+  --field: #fcfbf8;
+  --grad: linear-gradient(135deg, var(--gold) 0%, var(--gold-2) 100%);
+  --font: "Plus Jakarta Sans", "Noto Sans Telugu", "Noto Sans Devanagari", system-ui, sans-serif;
+  --serif: var(--font);
   color-scheme: light;
-  font-family: "Noto Sans", "Noto Sans Telugu", "Noto Sans Devanagari", system-ui, sans-serif;
+  font-family: var(--font);
   color: var(--ink);
   background: var(--bg);
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); line-height: 1.5; font-size: 17px; }
+body { margin: 0; background: var(--bg); line-height: 1.6; font-size: 16px; min-height: 100vh; display: flex; flex-direction: column; }
+#root { display: flex; flex-direction: column; min-height: 100vh; }
 a { color: var(--link); }
-h1, h2, h3 { font-family: var(--serif); font-weight: 700; color: var(--ink); }
+h1, h2, h3 { font-family: var(--font); font-weight: 800; color: var(--ink); letter-spacing: -0.3px; }
 h2 { font-size: 1.2rem; margin: 0 0 12px; }
-h3 { font-size: 1.05rem; margin: 18px 0 6px; }
+h3 { font-size: 1.05rem; margin: 18px 0 6px; font-weight: 700; }
 code, .mono { font-family: ui-monospace, Consolas, monospace; font-size: 0.92em; }
+.container { max-width: 1080px; margin: 0 auto; padding: 0 24px; width: 100%; }
 
-/* App bar: the Android HeaderBar (yellow, rounded bottom, serif name + tagline). */
-.appbar { background: var(--yellow); color: var(--black); border-radius: 0 0 20px 20px; box-shadow: 0 2px 6px rgba(18, 18, 18, 0.18); position: sticky; top: 0; z-index: 20; }
-.appbar-in { max-width: 920px; margin: 0 auto; padding: 12px 16px 8px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--black); min-width: 0; }
-.brand img { border-radius: 8px; flex: none; }
-.brand-name { display: block; font-family: var(--serif); font-weight: 700; font-size: 1.25rem; letter-spacing: 0.02em; line-height: 1.2; }
-.brand-tag { display: block; font-size: 0.78rem; font-weight: 500; color: #2c3e50; line-height: 1.25; }
-.banner { max-width: 920px; margin: 0 auto; padding: 0 16px 10px; font-size: 0.8rem; font-weight: 600; color: var(--black); }
-.banner::before { content: "\25CF"; margin-right: 6px; font-size: 0.6rem; vertical-align: 2px; }
+/* Header: logo, name, version pill, GitHub button; section tabs below. */
+.site-header { background: rgba(251, 250, 247, 0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
+.header-content { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 16px; padding-bottom: 12px; }
+.brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; }
+.brand img { width: 46px; height: 46px; border-radius: 12px; flex: none; }
+.brand-title { font-size: 20px; font-weight: 800; letter-spacing: -0.5px; color: var(--ink); }
+.brand-tag { font-size: 11px; background: var(--gold-soft); color: var(--gold-ink); padding: 3px 8px; border-radius: 99px; font-weight: 700; margin-left: 6px; vertical-align: 3px; }
 
-.tabs { display: flex; flex-wrap: wrap; gap: 6px; }
-.tabs a { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; padding: 8px 14px; min-height: 44px; border-radius: 16px; color: var(--black); font-weight: 600; font-size: 0.92rem; background: rgba(18, 18, 18, 0.08); border: 1px solid rgba(18, 18, 18, 0.18); }
-.tabs a.on { background: var(--black); color: var(--yellow); border-color: var(--black); }
-.tabs a:focus-visible { outline: 3px solid var(--black); outline-offset: 2px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 12px; }
+.tabs a { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; padding: 6px 14px; min-height: 40px; border-radius: 12px; color: var(--muted); font-weight: 600; font-size: 0.9rem; border: 1px solid transparent; }
+.tabs a:hover { background: var(--card); border-color: var(--card-border); color: var(--ink); }
+.tabs a.on { background: var(--grad); color: #0a0d14; border-color: transparent; box-shadow: 0 4px 12px rgba(245, 176, 65, 0.3); }
 .tab-ico { display: none; }
 .tab-short { display: none; }
 
-/* Phones: Android-style white bottom navigation with a yellow pill on the active item. */
+.banner { display: inline-flex; align-items: center; gap: 8px; margin: 14px 0 0; padding: 4px 12px; border-radius: 99px; font-size: 0.8rem; font-weight: 600; color: var(--gold-ink); background: var(--gold-soft); }
+.banner::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--gold-2); }
+
+/* Buttons from the original page. */
+.btn-gold, .btn-ghost { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; border-radius: 14px; font-weight: 700; transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease; }
+.btn-gold { background: var(--grad); color: #0a0d14; font-size: 16px; padding: 15px 28px; box-shadow: 0 10px 25px rgba(245, 176, 65, 0.35); }
+.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(245, 176, 65, 0.45); }
+.btn-ghost { background: var(--card); color: var(--ink); border: 1px solid var(--card-border); font-size: 15px; font-weight: 600; padding: 14px 24px; }
+.btn-ghost:hover { border-color: #cfc8b8; background: #fffdf8; }
+.btn-sm { padding: 8px 16px; font-size: 13px; border-radius: 12px; }
+.btn-note { font-size: 12px; opacity: 0.75; font-weight: 500; }
+@media (prefers-reduced-motion: reduce) { .btn-gold, .btn-gold:hover { transition: none; transform: none; } }
+
+/* Home */
+.hero { padding: 56px 0 24px; text-align: center; }
+.eyebrow { font-size: 0.85rem; font-weight: 700; color: var(--gold-ink); margin: 0 0 14px; }
+.hero h1 { font-size: clamp(32px, 5vw, 54px); line-height: 1.15; letter-spacing: -1px; margin: 0 0 20px; }
+.hero h1 span { background: linear-gradient(135deg, #e8920c 0%, #c26a00 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.hero-sub { font-size: clamp(16px, 2vw, 19px); color: var(--muted); max-width: 700px; margin: 0 auto 32px; }
+.cta-group { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-bottom: 36px; }
+.qr-card { display: inline-flex; align-items: center; gap: 20px; background: var(--card); border: 1px solid var(--card-border); padding: 16px 22px; border-radius: 18px; text-align: left; box-shadow: var(--shadow); }
+.qr-card img { width: 96px; height: 96px; border-radius: 10px; border: 1px solid var(--line); flex: none; }
+.qr-text strong { display: block; font-size: 15px; margin-bottom: 4px; }
+.qr-text span { font-size: 13px; color: var(--muted); }
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 40px 0; }
+.stat-card { background: var(--card); border: 1px solid var(--card-border); padding: 24px; border-radius: 16px; text-align: center; box-shadow: var(--shadow); }
+.stat-number { font-size: 34px; font-weight: 800; color: var(--gold-ink); margin-bottom: 6px; line-height: 1.2; }
+.stat-label { font-size: 14px; color: var(--muted); }
+.features { padding: 24px 0 40px; }
+.section-title { text-align: center; font-size: 28px; margin: 0 0 12px; }
+.section-sub { text-align: center; color: var(--muted); margin: 0 auto 28px; max-width: 640px; }
+.section-sub.small { font-size: 0.85rem; margin-top: 24px; margin-bottom: 0; }
+.feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 28px; }
+.feature-card { background: var(--card); border: 1px solid var(--card-border); padding: 28px; border-radius: 18px; box-shadow: var(--shadow); }
+.feature-icon { width: 48px; height: 48px; border-radius: 12px; background: var(--gold-soft); color: var(--gold-ink); display: flex; align-items: center; justify-content: center; margin-bottom: 18px; }
+.feature-card h3 { font-size: 18px; margin: 0 0 10px; }
+.feature-card p { font-size: 14px; color: var(--muted); margin: 0; }
+.aws-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.aws-item { display: grid; gap: 2px; background: var(--card); border: 1px solid var(--card-border); border-left: 4px solid var(--gold); border-radius: 12px; padding: 14px 16px; }
+.aws-item span { font-size: 0.88rem; color: var(--muted); }
+
+/* Inner pages */
+.page { padding: 20px 0 40px; }
+.page-title { font-size: clamp(24px, 3.5vw, 32px); margin: 0 0 6px; letter-spacing: -0.5px; }
+.lede { color: var(--muted); margin: 0 0 18px; max-width: 760px; }
+
+.site-footer { margin-top: auto; padding: 26px 0; border-top: 1px solid var(--line); text-align: center; font-size: 13px; color: var(--muted); }
+.site-footer p { margin: 4px 0; }
+
+/* Phones: header stays compact, tabs become a bottom bar like the Android app. */
 @media (max-width: 640px) {
-  .appbar { position: static; }
-  .tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: var(--card); border-top: 1px solid var(--line); box-shadow: 0 -2px 8px rgba(18, 18, 18, 0.08); display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); }
-  .tabs a { flex-direction: column; gap: 2px; padding: 4px 0; min-height: 56px; border: 0; background: none; color: var(--muted); font-size: 0.75rem; justify-content: center; border-radius: 0; }
-  .tabs a.on { background: none; color: var(--ink); }
-  .tab-ico { display: inline-flex; align-items: center; justify-content: center; width: 60px; height: 30px; border-radius: 15px; }
+  .container { padding: 0 16px; }
+  .site-header { position: static; backdrop-filter: none; background: var(--bg); }
+  .header-content { padding-top: 12px; }
+  .tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: var(--card); border-top: 1px solid var(--line); box-shadow: 0 -2px 8px rgba(15, 23, 42, 0.08); display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; padding: 6px 2px calc(6px + env(safe-area-inset-bottom)); max-width: none; }
+  .tabs a { flex-direction: column; gap: 2px; padding: 4px 0; min-height: 56px; border: 0; background: none; color: var(--muted); font-size: 0.72rem; justify-content: center; border-radius: 0; box-shadow: none; }
+  .tabs a:hover { background: none; border: 0; }
+  .tabs a.on { background: none; color: var(--ink); box-shadow: none; }
+  .tab-ico { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 28px; border-radius: 14px; }
   .tabs a.on .tab-ico { background: var(--yellow-cont); color: var(--black); }
   .tab-long { display: none; }
   .tab-short { display: inline; }
   body { padding-bottom: 76px; }
+  .hero { padding-top: 32px; }
+  .cta-group a { width: 100%; justify-content: center; }
+  .qr-card { padding: 14px; gap: 14px; }
+  .qr-card img { width: 84px; height: 84px; }
+  .feature-grid { grid-template-columns: 1fr; }
+  .feature-card { padding: 22px; }
+  .section-title { font-size: 24px; }
 }
 
-main { max-width: 920px; margin: 0 auto; padding: 18px 16px 40px; }
-.lede { color: var(--muted); margin: 0 0 16px; }
 .flow { display: grid; gap: 14px; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
 .row { display: flex; align-items: center; }
@@ -146,7 +210,6 @@ textarea { width: 100%; margin-top: 12px; font: inherit; padding: 12px; border-r
 .prose ul, .prose ol { padding-left: 20px; }
 .prose li { margin-bottom: 6px; }
 
-.foot { max-width: 920px; margin: 0 auto; padding: 16px; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); }
 
 /* Status colours (fixed, never themed). Always paired with an icon + label. */
 :root { --st-good: #0ca30c; --st-warning: #fab219; --st-serious: #ec835a; --st-critical: #d03b3b; --st-none: #8a8f8c; }
@@ -187,7 +250,7 @@ input:not([type="checkbox"]), select { font: inherit; min-height: 48px; padding:
 .filters .seg button { font-size: 0.88rem; padding: 0 12px; }
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
 .tile { border: 1px solid var(--line); border-radius: 14px; padding: 12px; display: grid; background: var(--yellow-light); }
-.tile-num { font-family: var(--serif); font-size: 1.7rem; font-weight: 700; }
+.tile-num { font-size: 1.7rem; font-weight: 800; color: var(--gold-ink); }
 .tile-lbl { color: var(--muted); font-size: 0.85rem; }
 
 .tablewrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
@@ -206,3 +269,4 @@ input:not([type="checkbox"]), select { font: inherit; min-height: 48px; padding:
 .cell.supp .cell-val { color: var(--muted); }
 .tooltip { position: fixed; transform: translate(-50%, calc(-100% - 8px)); background: var(--ink); color: var(--card); font-size: 0.82rem; padding: 6px 10px; border-radius: 8px; pointer-events: none; max-width: 260px; z-index: 10; }
 .linkbtn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 12px; text-decoration: none; }
+.cta-group.start { justify-content: flex-start; margin-bottom: 20px; }
