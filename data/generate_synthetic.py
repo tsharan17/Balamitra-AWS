@@ -12,7 +12,7 @@ EVERYTHING THIS PRODUCES IS FAKE. No real child, parent or centre data is used.
   consistent with the WHO standards.
 
 Usage:
-    python data/generate_synthetic.py            # writes data/synthetic/*.json and web/src/data/demo.json
+    python data/generate_synthetic.py            # writes data/synthetic/*.json, web/src/data/demo.json and the Android demo asset
     python data/generate_synthetic.py --seed 7
 """
 from __future__ import annotations
@@ -156,6 +156,12 @@ def main() -> None:
     demo = [c for c in all_children if c["centre_id"] == demo_centre][:8]
     with open(os.path.join(ROOT, "web", "src", "data", "demo.json"), "w", encoding="utf-8") as f:
         json.dump({**meta, "centre_id": demo_centre, "children": demo}, f, ensure_ascii=False, indent=1)
+    # Demo roster for the Android app: the whole first centre (matches the demo worker's centre).
+    android_assets = os.path.join(ROOT, "android", "app", "src", "main", "assets")
+    os.makedirs(android_assets, exist_ok=True)
+    centre_kids = [c for c in all_children if c["centre_id"] == demo_centre]
+    with open(os.path.join(android_assets, "demo_children.json"), "w", encoding="utf-8") as f:
+        json.dump({**meta, "centre_id": demo_centre, "children": centre_kids}, f, ensure_ascii=False, indent=1)
 
     bands = Counter(c["growth"]["overall"] for c in all_children)
     print(f"{len(centres)} centres, {len(all_children)} synthetic children; overall bands {dict(bands)}")

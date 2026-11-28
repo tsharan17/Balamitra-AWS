@@ -54,7 +54,11 @@ data class StructuredObservationDraft(
     val targetDomain: String = "LANGUAGE_COGNITIVE",
     val rawUtterance: String = "",
     val detectedLanguage: String = "en",
-    val confidence: Double = 0.94,
+    val confidence: Double = 0.0,
+    val ageMonths: Int = 0,
+    val sex: String = "",
+    val engineKind: String = "offline", // "cloud" or "offline"
+    val engineLabel: String = "",
     val observationDateMillis: Long = System.currentTimeMillis(),
     val observationDateFormatted: String = ""
 )
@@ -73,7 +77,9 @@ data class ConnectTheDotsResult(
     val patternIdentified: String,
     val historicalEvidence: List<String>,
     val recommendation: String,
-    val domain: DevelopmentDomain
+    val domain: DevelopmentDomain,
+    val alternatives: List<String> = emptyList(),
+    val engineLabel: String = "Offline rules (no AI)"
 )
 
 data class WhyEvidenceResult(
@@ -103,10 +109,9 @@ data class CentreInsightSummary(
     val resourceHighlight: String
 )
 
+/** Measured, not estimated: wall-clock time of the engine that produced the record. */
 data class BenchmarkMetrics(
-    val sttLatencyMs: Long = 0,
-    val nluLatencyMs: Long = 0,
-    val structuredJsonValid: Boolean = true,
-    val memoryUsageMb: Double = 0.0,
-    val isOfflineEngine: Boolean = true
+    val engineLatencyMs: Long = 0,
+    val isOfflineEngine: Boolean = true,
+    val modelId: String? = null
 )

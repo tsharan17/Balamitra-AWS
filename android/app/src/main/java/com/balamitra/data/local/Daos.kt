@@ -25,6 +25,12 @@ interface ChildDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertChildren(children: List<ChildEntity>)
+
+    @Query("SELECT * FROM children ORDER BY name")
+    suspend fun getAllChildrenOnce(): List<ChildEntity>
+
+    @Query("SELECT COUNT(*) FROM children")
+    suspend fun countChildren(): Int
 }
 
 @Dao
@@ -71,6 +77,15 @@ interface ObservationDao {
 
     @Query("SELECT COUNT(*) FROM development_observations WHERE needsFollowUp = 1")
     suspend fun countPendingFollowUps(): Int
+
+    @Query("SELECT * FROM growth_observations WHERE childId = :childId ORDER BY timestampEpochMs DESC LIMIT 1")
+    suspend fun latestGrowth(childId: String): GrowthObservationEntity?
+
+    @Query("SELECT * FROM development_observations WHERE timestampEpochMs >= :sinceEpochMs")
+    suspend fun developmentSince(sinceEpochMs: Long): List<DevelopmentObservationEntity>
+
+    @Query("SELECT MAX(timestampEpochMs) FROM development_observations WHERE childId = :childId")
+    suspend fun lastObservationTime(childId: String): Long?
 }
 
 @Dao

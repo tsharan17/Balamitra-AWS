@@ -20,6 +20,11 @@ android {
         vectorDrawables {
             useSupportLibrary = true
         }
+
+        // Cloud API (same backend as the web app). Only de-identified text is ever sent.
+        buildConfigField("String", "API_BASE", "\"https://a300xnr3u7.execute-api.ap-southeast-2.amazonaws.com\"")
+        buildConfigField("String", "COGNITO_REGION", "\"ap-southeast-2\"")
+        buildConfigField("String", "COGNITO_CLIENT_ID", "\"1bf1jdno74pqahv6oj19fq6cmg\"")
     }
 
     buildTypes {
@@ -51,6 +56,11 @@ android {
 
     buildFeatures {
         compose = true
+        buildConfig = true
+    }
+
+    testOptions {
+        unitTests.isReturnDefaultValues = true
     }
 
     composeOptions {
@@ -87,6 +97,14 @@ dependencies {
     implementation("androidx.room:room-runtime:$roomVersion")
     implementation("androidx.room:room-ktx:$roomVersion")
     ksp("androidx.room:room-compiler:$roomVersion")
+
+    // Encrypted database: SQLCipher, key wrapped by the Android Keystore
+    implementation("net.zetetic:sqlcipher-android:4.6.1@aar")
+    implementation("androidx.sqlite:sqlite-ktx:2.4.0")
+
+    // Cloud API + background sync of centre-level counts
+    implementation("com.squareup.okhttp3:okhttp:4.12.0")
+    implementation("androidx.work:work-runtime-ktx:2.9.1")
 
     // Kotlinx Serialization & Coroutines
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.3")

@@ -10,6 +10,11 @@ import com.balamitra.core.model.GrowthStatus
 import com.balamitra.core.model.MaterialLocation
 import com.balamitra.core.model.OverrideReason
 
+/**
+ * A child on this centre's roster. Stays on the phone, inside the encrypted database.
+ * No Aadhaar is collected or stored. Only `pid` (random), age in months and sex are ever
+ * sent to the cloud, together with de-identified observation text.
+ */
 @Entity(tableName = "children")
 data class ChildEntity(
     @PrimaryKey val id: String,
@@ -18,17 +23,29 @@ data class ChildEntity(
     val gender: String, // "M" or "F"
     val preferredLanguage: String, // "en", "hi", "te"
     val baselineNotes: String,
-    val fatherName: String = "Sri K. Venkata Rao",
-    val motherName: String = "Smt. K. Lakshmi",
-    val enrollmentId: String = "ICDS-TG-HYD-2022-048",
-    val villageWard: String = "Bachupally Ward-1",
-    val aadhaarLast4: String = "4819",
+    val fatherName: String = "",
+    val motherName: String = "",
+    val enrollmentId: String = "",
+    val villageWard: String = "",
     val isDemoChild: Boolean = false,
     val specialNeedsType: String? = null, // e.g. "HEARING_SPEECH", "LOCOMOTOR", "VISUAL", "NEURODIVERGENT"
     val specialNeedsTitle: String? = null,
     val adaptiveDietPlan: String? = null,
-    val createdAtEpochMs: Long = System.currentTimeMillis()
-)
+    val createdAtEpochMs: Long = System.currentTimeMillis(),
+    val ageMonths: Int = ageYears * 12,
+    val pid: String = newPseudonymousId(),
+    val nameTe: String = "", // same name in Telugu script, used only to mask free text
+    val nameHi: String = ""  // same name in Devanagari, used only to mask free text
+) {
+    /** Every spelling of this child's name, for on-device masking. */
+    fun nameVariants(): List<String> = listOf(name, nameTe, nameHi).filter { it.isNotBlank() }
+    fun caregiverNames(): List<String> = listOf(fatherName, motherName).filter { it.isNotBlank() }
+}
+
+fun newPseudonymousId(): String {
+    val b = ByteArray(4).also { java.security.SecureRandom().nextBytes(it) }
+    return "p_" + b.joinToString("") { "%02x".format(it) }
+}
 
 @Entity(
     tableName = "growth_observations",
