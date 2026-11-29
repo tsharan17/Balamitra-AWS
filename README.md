@@ -4,8 +4,8 @@
 
 # Balamitra · బాలమిత్ర
 
-**A voice assistant for Anganwadi workers, built on AWS.**
-Speak one sentence about a child and get a checked record, a WHO growth check, one next step and a message for the parent.
+**A voice assistant for Anganwadi workers, built on AWS.**<br>
+Speak one sentence about a child and get a checked record, a WHO growth check, one next step and a message for the parent.<br>
 The child's name never leaves the phone.
 
 [![Live demo](https://img.shields.io/badge/Live_demo-Amplify-f5b041?style=for-the-badge)](https://main.d2h4jjnb2ynnns.amplifyapp.com)
@@ -17,7 +17,7 @@ The child's name never leaves the phone.
 ![Serverless](https://img.shields.io/badge/AWS-serverless-232f3e)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-**Techfest 2026-27 · Campus to Cloud Hackathon sponsored by AWS**
+**Techfest 2026-27 · Campus to Cloud Hackathon sponsored by AWS**<br>
 Sharan Tangalapally · Alle Nithya Hasini · VNR VJIET
 
 [Idea brief](docs/IDEA_BRIEF.md) · [Build summary](docs/BUILD_SUMMARY.md) · [Architecture](docs/ARCHITECTURE.md) · [Privacy](docs/PRIVACY.md) · [Costs](docs/COSTS.md)
@@ -64,17 +64,17 @@ The records exist, but nobody connects them over time, so a child who is slowly 
 
 ```mermaid
 flowchart LR
-    W["📱 Worker app<br/>Android / web<br/>masks names on device"] -->|"masked text,<br/>random id, age, sex"| API
-    S["🧑‍💼 Supervisor<br/>web dashboard"] -->|"Cognito JWT"| API
-    subgraph AWS["AWS · ap-southeast-2"]
-        API["API Gateway<br/>HTTP API"] --> L["Lambda × 5<br/>Python 3.12, arm64"]
+    W["Worker app<br/>Android / web<br/>masks names on device"] -- "masked text, random id, age, sex" --> API
+    S["Supervisor<br/>web dashboard"] -- "Cognito JWT" --> API
+    subgraph AWS["AWS, ap-southeast-2"]
+        API["API Gateway<br/>HTTP API"] --> L["5 Lambda functions<br/>Python 3.12, arm64"]
         L --> BR["Amazon Bedrock<br/>Gemma 3 27B"]
-        L --> DB[("DynamoDB<br/>centre × month counts only")]
-        COG["Cognito"] -.->|"JWT"| API
+        L --> DB[("DynamoDB<br/>centre and month counts only")]
+        COG["Cognito"] -. "JWT" .-> API
         L -.-> CW["CloudWatch<br/>ids, status, latency only"]
         AMP["Amplify Hosting"]
     end
-    AMP -.->|"serves web app"| W
+    AMP -. "serves web app" .-> W
 ```
 
 | Service | Why we use it |
