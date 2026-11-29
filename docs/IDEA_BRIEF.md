@@ -1,71 +1,108 @@
 # Balamitra: idea brief
 
 **Team:** Sharan Tangalapally, Alle Nithya Hasini (VNR VJIET)
-**Event:** Techfest 2026-27, Campus to Cloud Hackathon (AWS)
+**Event:** Techfest 2026-27, Campus to Cloud Hackathon sponsored by AWS
 **Live demo:** https://main.d2h4jjnb2ynnns.amplifyapp.com (synthetic data only)
+
+<p class="lead">An Anganwadi worker speaks one sentence about a child. Balamitra turns it into a checked record, a WHO growth check, one next step and a short message for the parent. The child's name never leaves the phone.</p>
+
+<!-- pdf
+<div class="stats">
+  <div><b>13.31 lakh</b><span>Anganwadi workers in India [3]</span></div>
+  <div><b>8.94 crore</b><span>people served by Anganwadis [3]</span></div>
+  <div><b>29.3%</b><span>of children under 5 are stunted [1]</span></div>
+  <div><b>19.0%</b><span>of children under 5 are wasted [1]</span></div>
+</div>
+-->
 
 ## The problem
 
-India's Anganwadi workers look after children aged 0 to 6. They weigh and measure them, serve meals, run play-based learning and talk to parents, and they record most of it by hand or in long government app forms. The records exist, but nobody connects them over time, so slow changes in a child's growth or development are easy to miss.
+Anganwadi workers look after children from birth to six. They weigh and measure them, serve meals, run play activities and talk to parents. Most of this is written in registers or typed into long app forms.
 
-The need is large. In NFHS-5 (2019-21), among children under five:
+The records exist, but nobody joins them up over time. A child who is slowly falling behind looks fine on any single day, so the warning signs are easy to miss.
 
-| | India | Telangana |
+When we visited an Anganwadi centre in Bachupally, near Hyderabad, the workers told us the same thing: collecting information is not the hard part. Recording it, remembering it and connecting it over time is.
+
+The need is still large. India is improving, but about 3 in 10 children under five are stunted and nearly 1 in 3 is underweight.
+
+| Children under 5 in India | NFHS-5 (2019-21) | NFHS-6 (2023-24) |
 |---|---|---|
-| Stunted (height-for-age below -2 SD) | 35.5% | 33.1% |
-| Wasted (weight-for-height below -2 SD) | 19.3% | 21.7% |
-| Underweight (weight-for-age below -2 SD) | 32.1% | 31.8% |
+| Stunted (too short for their age) | 35.5% | 29.3% |
+| Wasted (too thin for their height) | 19.3% | 19.0% |
+| Underweight (too light for their age) | 32.1% | 31.8% |
 
-Sources: NFHS-5 India and Telangana fact sheets, Ministry of Health and Family Welfare / IIPS (https://dhsprogram.com/pubs/pdf/OF43/OF43.TG.pdf).
+Source: National Family Health Survey fact sheets [1] [2].
 
-## What Balamitra does
+## How it works
 
-1. **Speak, don't type.** The worker says one sentence in Telugu, Hindi or English: what the child ate, what they did, and a weight or height if measured.
-2. **Structured record.** A cloud LLM on Amazon Bedrock turns the note into foods, measurements and development observations. The app only keeps measurements that were actually said, and the worker checks and edits everything before saving.
-3. **WHO growth check.** Weight-for-age, height-for-age and weight-for-height z-scores are computed with the WHO Child Growth Standards (2006) LMS tables, on the phone and in the backend, with tests against WHO reference values.
-4. **Connect the dots.** The LLM reads the child's last observations and points out patterns, citing which numbered observations support each one. It then suggests one play activity using things found in an Anganwadi, and the worker chooses to do it, change it or skip it.
-5. **Talk to the parent.** A short, warm, non-diagnostic message in the parent's language, with one home tip. A guardrail blocks diagnostic or alarming words.
-6. **Supervisor view.** A dashboard shows centre and mandal level counts by WHO band. Any count under 5 is shown as "<5" so no child can be singled out.
+<!-- pdf
+<ol class="flow">
+  <li><b>Speak</b><span>One sentence in Telugu, Hindi or English</span></li>
+  <li><b>Mask</b><span>Names and phone numbers removed on the phone</span></li>
+  <li><b>Record</b><span>Amazon Bedrock turns the note into a record</span></li>
+  <li><b>Check</b><span>Growth scored against WHO standards</span></li>
+  <li><b>Act</b><span>One next step, and a message for the parent</span></li>
+</ol>
+-->
 
-## Who it is for
+- **Speak and mask.** The worker says what the child ate, what they did, and any weight or height. Before anything is sent, the phone swaps names for `<CHILD>` or `<PERSON>` and removes phone and ID numbers.
+- **Record.** Gemma 3 on Amazon Bedrock turns the note into a record. A measurement is kept only if it was actually said, and the worker checks everything before saving.
+- **Check growth.** Growth is scored with the WHO Child Growth Standards [4] by tested code, not by the AI.
+- **Connect the dots.** The AI reads the child's last few notes, points out patterns with the notes that support them, and suggests one play activity. The worker chooses to do it, change it or skip it. It never diagnoses.
+- **Tell the parent.** A short message in the parent's language with one thing to try at home. A safety check blocks medical or alarming words.
+- **Supervisors** see counts per centre by WHO band. Any count under 5 is shown as "<5", so no child can be picked out.
 
-- **Anganwadi workers** (nearly 14 lakh centres across India, per the Ministry of Women and Child Development), who record growth, meals and activities for 0 to 6 year olds, often on a basic Android phone with patchy internet, in Telugu, Hindi or English.
-- **Parents**, who get a short message in their own language with one thing to try at home.
-- **Supervisors**, who need to see which centres have more children below the WHO lines, without seeing any child's identity.
+## Who it helps
 
-## Impact
+| Who | What they get |
+|---|---|
+| Anganwadi worker | Speaks once instead of filling a form, and sees which children need attention first |
+| Parent | A message in their own language with one simple thing to do at home |
+| Supervisor | Which centres have more children below the WHO lines, without seeing any child's identity |
 
-What changes for each person, and how we would measure it in a pilot. These are targets, not results: the prototype has not been used by real workers yet.
+## What we expect to change
 
-| For | Today | With Balamitra | How we would measure it |
+These are targets for a first pilot, and how we would measure them.
+
+| | Today | With Balamitra | How we would measure it |
 |---|---|---|---|
-| Worker | Types or writes each record; growth checks need a chart | One spoken sentence becomes a checked record; WHO z-scores are calculated instantly | Time per record (stopwatch, before vs after); share of children with a measurement each month |
-| Child | Slow faltering can go unnoticed between visits | Children below -2 SD, and children not observed recently, come to the top of the worker's list | Days from a measurement below -2 SD to a supervisor review |
-| Parent | Little feedback beyond the register | A message in their language with one home activity | Parent recall survey; worker-reported follow-up |
-| Supervisor | Paper summaries, late | Centre and mandal counts by WHO band, with small counts hidden | How often centres are reviewed; time to spot a high-risk centre |
+| Worker | Writes or types each record; growth checks need a chart | One spoken sentence becomes a checked record; growth is scored instantly | Time per record, before and after |
+| Child | Slow faltering can go unnoticed between visits | Children below the WHO line, or not seen recently, move to the top of the list | Days from a low measurement to a supervisor review |
+| Parent | Little feedback beyond the register | A message with one home activity | Short parent survey |
+| Supervisor | Paper summaries that arrive late | Live counts by centre and WHO band | Time to spot a centre that needs help |
 
-**Why most people should care:** every Indian family with a young child, or that has had one, goes through an Anganwadi. Better records there mean problems are caught while they can still be fixed, and the same privacy pattern (identity stays on the phone, only counts reach the cloud) can be reused for any public service that handles children's data.
+## Privacy
 
-## Privacy is the design, not an add-on
+- The child's name never leaves the phone.
+- The cloud receives only a random id, age in months, sex and the masked note. It saves nothing per child, only counts per centre per month.
+- No Aadhaar, no photos, no location. Every record in the demo is made up.
 
-- The child's name never leaves the phone. Names of the child, other children and parents are replaced with `<CHILD>` / `<PERSON>` on the device, and phone and ID numbers are removed, before anything is sent.
-- The cloud gets only a random id, age in months, sex and masked text. It stores nothing per child, only centre-level counts.
-- No Aadhaar, no photos, no location. All data in this demo is synthetic.
+More detail: [PRIVACY.md](PRIVACY.md).
 
-See [PRIVACY.md](PRIVACY.md).
+## Works without internet
 
-## Works offline
-
-Anganwadis often have weak networks. When the phone is offline, or the model is unavailable, the app uses a keyword rule-based fallback and labels the result as such. Every result shows which engine made it.
+Many Anganwadis have weak networks. When the phone is offline, the app uses a simple keyword-based fallback and says so on screen. Every result shows which engine made it.
 
 ## Why AWS
 
-Amazon Bedrock gives us a capable multilingual model (Gemma 3 27B) without running GPUs. Lambda, API Gateway, DynamoDB, Cognito and Amplify Hosting keep the whole system serverless, so it costs almost nothing when idle. See [ARCHITECTURE.md](ARCHITECTURE.md) and [COSTS.md](COSTS.md).
+Amazon Bedrock gives us a model that understands Telugu, Hindi and English without running our own GPUs. Lambda, API Gateway, DynamoDB, Cognito and Amplify keep everything serverless, so it costs almost nothing when nobody is using it. See [ARCHITECTURE.md](ARCHITECTURE.md) and [COSTS.md](COSTS.md).
 
-## What this is not
+## Proof you can check
 
-It is a hackathon prototype. It does not diagnose, is not connected to Poshan Tracker or any government system, and has not been tested with real workers yet. The Telugu and Hindi wording needs review by native speakers who work with Anganwadis.
+| What we say | Where to check it |
+|---|---|
+| It is live and works end to end | Open the live demo and try it with a synthetic child |
+| Growth scores match the WHO | 70 backend tests, including checks against WHO reference values (`backend/tests`) |
+| Names are masked before anything is sent | Masking is tested in the backend, the web app and the Android app |
+| The Android app builds and passes its tests | GitHub Actions runs the build and 38 Android tests on every push (`.github/workflows/android.yml`) |
+| The cloud stores no child records | The database holds only counts per centre per month (`template.yaml`) |
+| Small counts are hidden | Dashboard tests check that any count under 5 is shown as "<5" |
 
-## Credits
+In total, 120 automated tests: 70 backend, 12 web and 38 Android.
 
-Built on the original Balamitra Android app by Alle Nithya Hasini and team: https://github.com/nithyahasinialle-rgb/Balamitra.
+## Sources
+
+1. National Family Health Survey (NFHS-6), 2023-24, India fact sheet. Ministry of Health and Family Welfare and IIPS. [nfhsiips.in](https://www.nfhsiips.in/nfhsuser/assets/National%20Family%20Health%20Survey%20%28NFHS-6%29%202023-2024%20Fact%20Sheets.pdf)
+2. National Family Health Survey (NFHS-5), 2019-21, India report. [dhsprogram.com](https://dhsprogram.com/pubs/pdf/FR375/FR375.pdf)
+3. "Sashakt Nari, Sashakt Bharat" factsheet, Press Information Bureau, figures as on 31 July 2026. [pib.gov.in](https://pib.gov.in/FactsheetDetails.aspx?Id=150905)
+4. WHO Child Growth Standards (2006). [who.int](https://www.who.int/tools/child-growth-standards)

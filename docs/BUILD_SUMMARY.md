@@ -80,4 +80,4 @@ Region ap-southeast-2 (Sydney): our Free plan account only allows this region; s
 
 - Our code: MIT (see `LICENSE`). The imported Android code comes from the original Balamitra repository by Alle Nithya Hasini and team, used with the team's agreement.
 - WHO LMS tables: from the WHO `anthro` R package (GPL-3), see `data/who/README.md`. They are reference data files kept unchanged in their own folders.
-- NFHS-5 figures: Ministry of Health and Family Welfare / IIPS fact sheets.
+- NFHS-5 and NFHS-6 figures: Ministry of Health and Family Welfare / IIPS fact sheets.

@@ -1,24 +1,22 @@
-# Demo video script (2:50, limit 3:00)
+# Demo video
 
-Record the screen at 1080p. Use the live web app for most of it (it works on any laptop) and a phone screen recording for the Android parts. Speak slowly; captions help.
+Length 2:40 (limit 3:00), 1920×1080. It opens with our field visit to an Anganwadi centre in Bachupally, then shows the live app. Every app screen is a real capture of the live site with synthetic children. The supervisor dashboard screen shows the real backend code run on the same synthetic data the live table was seeded from.
 
-| Time | On screen | Say |
+| Time | On screen | Voiceover |
 |---|---|---|
-| 0:00-0:15 | Title card: Balamitra, team names, "Synthetic data only" | "One in three children under five in India is stunted (NFHS-5). Anganwadi workers see these children every day, but their notes are never connected over time. Balamitra helps them do that, without the child's identity ever leaving the phone." |
-| 0:15-0:40 | Web app, Worker tab. Pick a child. Tap the mic or a sample note in Telugu. | "The worker speaks one sentence in Telugu, Hindi or English. Before anything is sent, the phone replaces the child's name and other names with tags. You can see exactly what goes to the cloud here." (point at the masked text panel) |
-| 0:40-1:05 | Structured record appears with the engine label and timing. | "A cloud LLM on Amazon Bedrock, Gemma 3 27B, turns the note into a record: foods, measurements and observations. A weight is only kept if it was actually said. The worker checks every field before saving." |
-| 1:05-1:25 | Growth panel with WAZ / HAZ / WHZ gauges. | "Growth is checked against the WHO Child Growth Standards. These are real z-scores from the WHO LMS tables, tested against WHO reference values." |
-| 1:25-1:55 | Connect the dots: patterns with evidence numbers, then DO / CHANGE / SKIP. | "Connect the dots reads the last few observations and says what pattern it sees, citing which notes support it. It suggests one play activity with things found in an Anganwadi. The worker decides: do it, change it, or skip it. It never diagnoses." |
-| 1:55-2:10 | Parent message in Telugu, then the read-aloud button on Android. | "For parents: a short, warm message in their language with one home tip. A guardrail blocks diagnostic or alarming words." |
-| 2:10-2:30 | Android: toggle "forced offline", make a record again; show the "Offline rule-based fallback" label. | "No network? The app keeps working with an offline rule-based fallback, and it says so. Records stay in an encrypted database on the phone." |
-| 2:30-2:40 | Dashboard tab, signed in as the demo supervisor. Hover a "<5" cell. | "Supervisors see only centre and mandal counts by WHO band. Any count under five is hidden, so no child can be singled out." |
-| 2:40-2:50 | Architecture diagram from ARCHITECTURE.md, AWS logos. | "Almost every Indian family passes through an Anganwadi. Built on Bedrock, Lambda, API Gateway, DynamoDB, Cognito and Amplify: serverless, and private by design. Thank you." |
+| 0:00 | Title card: team, event | |
+| 0:03 | Field visit at the Anganwadi centre | What the workers told us: the hard part is recording, remembering and connecting information over time. |
+| 0:48 | The problem in numbers (NFHS-5) | Across India, nearly fourteen lakh Anganwadi centres care for children under six. In NFHS-5, 35.5% of children under five are stunted, and 19.3% are wasted. |
+| 1:05 | The live site on Amplify | So we rebuilt Balamitra on AWS: an Android app for the worker, and a live web demo that anyone can try. |
+| 1:14 | Voice note and on-device masking | The worker speaks one sentence, in Telugu, Hindi or English. Before anything leaves the phone, names and phone numbers are masked. |
+| 1:23 | Record from Bedrock (Gemma 3 27B, real latency) | Then Gemma 3, on Amazon Bedrock, turns the note into foods, measurements and observations. A weight is kept only if it was actually said. |
+| 1:34 | WHO growth gauges | Growth is scored against WHO standards, in tested code, not by the model. |
+| 1:40 | Connect the dots: evidence numbers, do / change / skip | Connect the dots names patterns with their evidence, and suggests one play activity. The worker decides: do it, change it, or skip it. It never diagnoses. |
+| 1:51 | Parent message in Telugu | Parents get a warm message in their own language, with one home tip, checked by a guardrail. |
+| 1:58 | Offline fallback, labelled | No network? A rule-based fallback keeps the app working, and every result shows which engine made it. |
+| 2:05 | Supervisor dashboard, counts under 5 hidden | Supervisors see counts by WHO band. Any count under five is hidden, so no child can be singled out. |
+| 2:14 | AWS architecture | It all runs serverless on AWS: Amplify, API Gateway, Lambda, Bedrock, DynamoDB and Cognito. |
+| 2:24 | Today vs with Balamitra (targets for a pilot) | One spoken sentence replaces a form, and children who are falling behind rise to the top of the worker's list. |
+| 2:32 | Closing card: team, live URL, repo | Almost every Indian family passes through an Anganwadi. Balamitra. Understand every child, and know what to do next. Thank you. |
 
-The guidelines ask the video to cover: the problem, who it helps, how it works, the impact, and why most people should care. The rows above cover each in that order; keep the final cut under 3:00 (aim for 2:50).
-
-## Before recording
-
-- Sign in to the Dashboard tab with the demo supervisor account (credentials are only in your terminal, from `scripts/create-demo-users.sh`).
-- Do one extract call first so Lambda is warm.
-- On Android, open "Demo mode" once so the synthetic roster is loaded.
-- Make sure no real names, phone numbers or browser tabs with personal data are visible.
+The hackathon asks the video to cover the problem, who it helps, how it works, the impact and why it matters. The rows above cover each of these in that order.
