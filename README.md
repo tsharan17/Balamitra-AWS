@@ -10,6 +10,9 @@
 One sentence about a child becomes a checked record, a WHO growth check, one next step and a message for the parent.<br>
 **The child's name never leaves the phone.**
 
+**The Balamitra project so far**<br>
+🏁 **Finalist**, Scaler × Wispr Flow Hackathon, Bengaluru 2026<br>
+🏅 **5th of 120 teams**, HMTV Innovate Hackathon, Hyderabad 2026
 
 [![Live demo](https://img.shields.io/badge/Live_demo-Amplify-f5b041?style=for-the-badge)](https://main.d2h4jjnb2ynnns.amplifyapp.com)
 [![Download APK](https://img.shields.io/badge/Android_APK-v1.0.0-1c1c1c?style=for-the-badge&logo=android&logoColor=white)](https://github.com/tsharan17/Balamitra-AWS/releases/latest/download/balamitra-debug.apk)
@@ -42,17 +45,10 @@ One sentence about a child becomes a checked record, a WHO growth check, one nex
 
 ## Contents
 
-[Achievements](#achievements) · [The problem](#the-problem) · [Try it](#try-it) · [See it](#see-it) · [How it works](#how-it-works) · [Built on AWS](#built-on-aws) · [Privacy by design](#privacy-by-design) · [Run it yourself](#run-it-yourself) · [Tests](#tests) · [What is and is not verified](#what-is-and-is-not-verified) · [Repository map](#repository-map) · [Team](#team) · [Tech stack](#tech-stack) · [Licence](#licence)
+[The problem](#the-problem) · [Try it](#try-it) · [See it](#see-it) · [How it works](#how-it-works) · [Built on AWS](#built-on-aws) · [Privacy by design](#privacy-by-design) · [Run it yourself](#run-it-yourself) · [Tests](#tests) · [What is and is not verified](#what-is-and-is-not-verified) · [Repository map](#repository-map) · [Team](#team) · [Tech stack](#tech-stack) · [Licence](#licence)
 
 > [!NOTE]
 > **All data is synthetic.** No real children, parents, workers or centres are used anywhere: not in this repo, the app or the cloud.
-
-## Achievements
-
-Earned by the wider Balamitra project:
-
-🏁 **Finalist**, Scaler × Wispr Flow Hackathon, Bengaluru (2026)<br>
-🏅 **5th prize**, HMTV Innovate Hackathon, Hyderabad (2026), 5th of 120 teams from the Telugu states
 
 ## The problem
 
